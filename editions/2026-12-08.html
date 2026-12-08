@@ -1,0 +1,1902 @@
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>
+<title>The Cortegaça Chronicle</title>
+
+<!-- og:start -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="description" content="The Cortegaça Chronicle, No. 78, Tuesday, 8 December 2026. Two Linux kernel flaws were disclosed on Monday. CVE-2026-139281 (CVSS 9.1), found by France&#x27;s cyber-security agency ANSSI, lets specially …" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="The Cortegaça Chronicle" />
+<meta property="og:title" content="A one-byte counter hid a hole in Linux firewalls for 21 years, and a second kernel flaw lets any user steal another program&#x27;s port" />
+<meta property="og:description" content="The Cortegaça Chronicle, No. 78, Tuesday, 8 December 2026. Two Linux kernel flaws were disclosed on Monday. CVE-2026-139281 (CVSS 9.1), found by France&#x27;s cyber-security agency ANSSI, lets specially …" />
+<meta property="og:url" content="https://daily.m3000.io/editions/2026-12-08.html" />
+<meta property="og:image" content="https://daily.m3000.io/og/2026-12-08.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9bcffaa37f744999a4324ed20d590fbb"}'></script>
+<script defer src="../reactions.js" data-api="https://daily-reaction.m3000.io"></script>
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap"
+/>
+<style>
+  :root {
+    --paper: #f5f1e6;
+    --paper-2: #efe9da;
+    --ink: #1b1917;
+    --ink-2: #403a34;
+    --ink-3: #6b625a;
+    --rule: #c9bfae;
+    --rule-2: #a89c88;
+    --accent: #9c2b1e;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PT Serif", Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    padding-block: 26px;
+    padding-left: 16px;
+    padding-right: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  p {
+    text-wrap: pretty;
+    orphans: 3;
+    widows: 3;
+    margin: 0 0 0.72em;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover .hl,
+  a:hover.hl {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  /* ---------- MASTHEAD ---------- */
+  .ear {
+    border-top: 1px solid var(--rule-2);
+    border-bottom: 1px solid var(--rule-2);
+    padding: 5px 0;
+    text-align: center;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .ear .price {
+    color: var(--accent);
+  }
+  .nameplate {
+    text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 10.5vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0.26em 0 0.2em;
+    color: var(--ink);
+  }
+  .nameplate .the {
+    display: block;
+    font-size: 0.24em;
+    font-weight: 400;
+    letter-spacing: 0.44em;
+    text-transform: uppercase;
+    margin-bottom: 0.5em;
+    color: var(--ink-2);
+  }
+  .strip {
+    border-top: 3px double var(--rule-2);
+    border-bottom: 3px double var(--rule-2);
+    padding: 7px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 18px;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .strip b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .strip .sep {
+    color: var(--rule-2);
+  }
+
+  /* ---------- TOP BAND ---------- */
+  .topband {
+    display: grid;
+    grid-template-columns: 238px 1fr;
+    gap: 0 26px;
+    margin-top: 22px;
+  }
+  .rail {
+    border: 1px solid var(--rule-2);
+    padding: 14px 14px 16px;
+    align-self: start;
+    background: var(--paper-2);
+  }
+  .rail h3 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 1px solid var(--rule-2);
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .rail p {
+    font-size: 0.845rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .rail .sig {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 14px;
+  }
+  .mixhead {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-top: 2px solid var(--ink);
+    padding-top: 8px;
+    margin-bottom: 9px;
+    color: var(--ink);
+  }
+  .mix {
+    display: grid;
+    grid-template-columns: 106px 1fr;
+    gap: 5px 8px;
+    align-items: center;
+  }
+  .mix .lab {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.655rem;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    line-height: 1.15;
+  }
+  .mix .lab.focus {
+    color: var(--accent);
+  }
+  .mix .barwrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mix .bar {
+    height: 9px;
+    background: var(--ink);
+    display: block;
+  }
+  .mix .n {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .mix .star {
+    color: var(--accent);
+    font-size: 0.66rem;
+  }
+  .mixcap {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.61rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    margin-top: 9px;
+    text-align: left;
+    line-height: 1.35;
+  }
+
+  /* ---------- LEAD ---------- */
+  .eyebrow {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .lead h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5.1vw, 3.35rem);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    margin-bottom: 0.22em;
+  }
+  .standfirst {
+    font-size: 1.06rem;
+    color: var(--ink-2);
+    font-style: italic;
+    line-height: 1.45;
+    margin-bottom: 0.6em;
+    max-width: 60ch;
+  }
+  .byline {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 0;
+    margin-bottom: 16px;
+  }
+  .leadbody {
+    columns: 2;
+    column-gap: 28px;
+    column-rule: 1px solid var(--rule);
+  }
+  .leadbody p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .leadbody p:first-of-type::first-letter {
+    float: left;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: 3.55em;
+    line-height: 0.78;
+    padding: 0.06em 0.09em 0 0;
+    color: var(--ink);
+  }
+  .pull {
+    break-inside: avoid;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule-2);
+    padding: 9px 0 11px;
+    margin: 6px 0 12px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .pull .who {
+    display: block;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-style: normal;
+    font-size: 0.63rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 7px;
+  }
+
+  /* ---------- FIGURE / CHART ---------- */
+  figure.fig {
+    margin: 0 0 18px;
+    border-top: 2px solid var(--ink);
+    padding-top: 10px;
+  }
+  figure.fig .figtitle {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  figure.fig .figsub {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .chartbox {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .chartbox svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 330px;
+  }
+  figcaption {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.63rem;
+    letter-spacing: 0.03em;
+    line-height: 1.45;
+    color: var(--ink-3);
+    text-align: left;
+    margin-top: 7px;
+    border-top: 1px solid var(--rule);
+    padding-top: 6px;
+  }
+  .barG rect.val {
+    fill: var(--ink);
+  }
+  .barG:hover rect.val {
+    fill: var(--accent);
+  }
+  .barG.win rect.val {
+    fill: var(--accent);
+  }
+  .barG.win:hover rect.val {
+    fill: var(--ink);
+  }
+  .barG rect.valo {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+  .barG:hover rect.valo {
+    stroke: var(--accent);
+  }
+  .barG.win rect.valo {
+    stroke: var(--accent);
+  }
+  .barG.win:hover rect.valo {
+    stroke: var(--ink);
+  }
+
+  /* ---------- SECTION BANDS ---------- */
+  .band {
+    margin-top: 30px;
+  }
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .banner::before,
+  .banner::after {
+    content: "";
+    flex: 1;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: 2px;
+  }
+  .banner h2 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: clamp(0.78rem, 2.1vw, 0.95rem);
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .feat h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.38rem, 2.8vw, 1.82rem);
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    margin-bottom: 0.3em;
+  }
+  .feat p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    font-size: 1rem;
+  }
+  .brief {
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  .brief h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.045rem;
+    line-height: 1.17;
+    margin-bottom: 0.25em;
+  }
+  .brief p {
+    font-size: 0.915rem;
+    color: var(--ink-2);
+    line-height: 1.46;
+  }
+  .kicker {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.63rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .kicker.hot {
+    color: var(--accent);
+  }
+  .src {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 5px;
+  }
+
+  .split-a {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 0 28px;
+  }
+  .split-b {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 0 28px;
+  }
+  .split-c {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 0 24px;
+  }
+  .split-a > .col + .col,
+  .split-b > .col + .col,
+  .split-c > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+  .split-c > .col + .col {
+    padding-left: 24px;
+  }
+  .quad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 22px;
+  }
+  .quad > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 22px;
+  }
+  .colhead {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.67rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+  .quad .feat h3 {
+    font-size: 1.18rem;
+    line-height: 1.15;
+  }
+  .quad .feat p,
+  .quad .brief p {
+    font-size: 0.875rem;
+    text-align: left;
+    hyphens: none;
+  }
+  .quad .brief h4 {
+    font-size: 0.98rem;
+  }
+
+  /* ---------- LISTS (Now Open / New Releases / Cinemas) ---------- */
+  .minilist {
+    border-top: 2px solid var(--ink);
+    margin-top: 16px;
+    padding-top: 8px;
+  }
+  .minilist h5 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .minilist ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .minilist li {
+    border-bottom: 1px dotted var(--rule-2);
+    padding: 6px 0;
+    font-size: 0.845rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .minilist li:last-child {
+    border-bottom: 0;
+  }
+  .minilist .name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .sheet article p.meta {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    line-height: 1.4;
+    text-align: left;
+    margin: 0 0 6px;
+  }
+  .g {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---------- NOW STREAMING ---------- */
+  .streamlist {
+    border-top: 2px solid var(--ink);
+    margin-top: 18px;
+    padding-top: 8px;
+  }
+  .streamlist h5 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .streamlist ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 3;
+    column-gap: 26px;
+  }
+  .streamlist li {
+    break-inside: avoid;
+    border-bottom: 1px dotted var(--rule-2);
+    padding: 6px 0;
+    font-size: 0.845rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .streamlist .name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .streamcap {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.61rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ---------- AGENDA ---------- */
+  .agenda {
+    border-top: 3px double var(--ink);
+    border-bottom: 3px double var(--ink);
+    margin-top: 26px;
+    padding: 14px 0 16px;
+  }
+  .agenda-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-bottom: 14px;
+  }
+  .agenda-head h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+    letter-spacing: -0.01em;
+  }
+  .agenda-head .sub {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+  }
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 26px;
+  }
+  .ev {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 0 14px;
+    border-top: 1px solid var(--rule);
+    padding: 11px 0;
+  }
+  .agenda-grid > .ev:nth-child(1),
+  .agenda-grid > .ev:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .agenda-grid > .ev:nth-child(even) {
+    border-left: 1px solid var(--rule);
+    padding-left: 26px;
+  }
+  .ev .date {
+    text-align: center;
+  }
+  .ev .mo {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+  }
+  .ev .dy {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 2.35rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.34em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ev .wd {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: block;
+  }
+  .ev .txt {
+    min-width: 0;
+    border-left: 1px solid var(--rule);
+    padding-left: 14px;
+  }
+  .ev .txt h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .ev .venue {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.63rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .ev .ctx {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.42;
+    margin: 0;
+  }
+
+  .colophon {
+    border-top: 1px solid var(--rule-2);
+    margin-top: 30px;
+    padding-top: 12px;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1000px) {
+    .quad {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+    .quad > .col:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .quad > .col:nth-child(4) {
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .topband {
+      grid-template-columns: 210px 1fr;
+      gap: 0 22px;
+    }
+    .streamlist ul {
+      columns: 2;
+    }
+  }
+  @media (max-width: 860px) {
+    body {
+      font-size: 15.5px;
+    }
+    .topband {
+      grid-template-columns: 1fr;
+    }
+    .rail {
+      margin-bottom: 22px;
+    }
+    .leadbody {
+      columns: 1;
+    }
+    .split-a,
+    .split-b,
+    .split-c,
+    .quad {
+      grid-template-columns: 1fr;
+    }
+    .split-a > .col + .col,
+    .split-b > .col + .col,
+    .split-c > .col + .col,
+    .quad > .col + .col,
+    .quad > .col:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .agenda-grid {
+      grid-template-columns: 1fr;
+    }
+    .agenda-grid > .ev:nth-child(even) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .agenda-grid > .ev:nth-child(2) {
+      border-top: 1px solid var(--rule);
+      padding-top: 11px;
+    }
+    .streamlist ul {
+      columns: 1;
+    }
+    .leadbody p,
+    .feat p {
+      text-align: left;
+      hyphens: none;
+    }
+    .banner h2 {
+      white-space: normal;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  .seg:hover rect {
+    opacity: 0.82;
+  }
+
+  /* ---------- TIMELINE (lead figure) ---------- */
+  .tl circle.pt {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+  .tl g:hover circle.pt {
+    fill: var(--accent);
+  }
+  .tl g.win circle.pt {
+    fill: var(--accent);
+  }
+  .tl g.win:hover circle.pt {
+    fill: var(--ink);
+  }
+  .tl g {
+    cursor: default;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .archive {
+    border-top: 1px solid var(--rule-2);
+    border-bottom: 1px solid var(--rule-2);
+    margin-top: 14px;
+    padding: 6px 0;
+    text-align: center;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .archive a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    color: var(--ink);
+    padding: 0 3px;
+    hyphens: none;
+    word-break: break-word;
+  }
+
+  .statrow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 10px 0 4px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .statrow .st {
+    padding: 8px 10px 7px;
+    min-width: 0;
+  }
+  .statrow .st + .st {
+    border-left: 1px solid var(--rule);
+  }
+  .statrow .num {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .statrow .lbl {
+    display: block;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+  @media (max-width: 560px) {
+    .statrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .statrow .st:nth-child(3) { border-left: 0; }
+    .statrow .st:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  }
+  .tl circle.ptx {
+    fill: var(--paper);
+    stroke: var(--ink-3);
+    stroke-width: 1.4;
+  }
+  .tl g:hover circle.ptx {
+    stroke: var(--accent);
+  }
+  /* ---------- SPOTIFY LINKS, COVERS, UNDER THE RADAR ---------- */
+  a.sp {
+    color: var(--ink-3);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  a.sp:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink-3);
+  }
+  .minilist li:has(.cov) {
+    position: relative;
+    padding-left: 54px;
+    min-height: 58px;
+  }
+  .minilist li .cov {
+    position: absolute;
+    left: 0;
+    top: 7px;
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--paper-2);
+  }
+  img.featcov {
+    float: left;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    margin: 4px 12px 6px 0;
+    background: var(--paper-2);
+  }
+  .smallcaps-link {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 8px 0 0;
+    text-align: left;
+  }
+  .smallcaps-link a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .brief::after,
+  .feat::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  /* ---------- HOUSE RULES (2026-11-23): double rules, links, shelf ---------- */
+  .strip {
+    border: 0;
+    padding: 0;
+    row-gap: 7px;
+  }
+  .strip::before,
+  .strip::after {
+    content: "";
+    display: block;
+    flex: 0 0 100%;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: 2px;
+  }
+  .agenda {
+    border: 0;
+    padding: 0;
+  }
+  .agenda::before,
+  .agenda::after {
+    content: "";
+    display: block;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: 2px;
+  }
+  .agenda::before {
+    margin-bottom: 14px;
+  }
+  .agenda::after {
+    margin-top: 16px;
+  }
+  .sheet a:not(.hl):not(:has(img, .cov)) {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-2);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .sheet a:not(.hl):not(:has(img, .cov)):hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+  .sheet a.sp {
+    border-bottom: 0;
+  }
+  .sheet p.smallcaps-link {
+    font-size: 0.64rem;
+  }
+  .minilist h5,
+  .streamlist h5 {
+    margin: 0 0 8px;
+  }
+  .minilist li span.cov {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .minilist li span.cov::after {
+    content: "\266A\FE0E";
+    font: 1.1rem/1 Georgia, serif;
+    color: var(--rule-2);
+  }
+  /* the culture shelf: lists and Under the Radar under the four story columns */
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+  }
+  .shelf > .col {
+    min-width: 0;
+  }
+  .shelf .minilist {
+    margin-top: 0;
+  }
+  .shelf .radar {
+    border-top: 2px solid var(--ink);
+    padding-top: 8px;
+    margin: 0;
+  }
+  .shelf .radar > .kicker,
+  .shelf .radar > .rx-head {
+    display: block;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin: 0 0 8px;
+  }
+  .shelf .radar > .rx-head .kicker {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  .shelf .radar h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .shelf .radar p:not(.meta):not(.smallcaps-link) {
+    font-size: 0.845rem;
+    line-height: 1.45;
+    text-align: left;
+    hyphens: none;
+  }
+  .shelf .radar img.featcov {
+    width: 64px;
+    height: 64px;
+  }
+  /* Germany: feature left, briefs as a 2-up grid on the right */
+  .split-g {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 0 28px;
+  }
+  .split-g > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+  .briefs2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    align-content: start;
+  }
+  .briefs2 > .brief:nth-child(-n + 2) {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  /* Now Streaming and World get splits of their own */
+  .split-s {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 0 30px;
+  }
+  .split-w {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 0 28px;
+  }
+  .split-s > .col + .col,
+  .split-w > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+  .fac rect.box {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1;
+  }
+  .fac g.eu rect.box {
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  .fac g:hover rect.box {
+    stroke: var(--accent);
+  }
+  .fac g.win rect.box {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .tl g.seg:hover rect {
+    stroke: var(--accent);
+  }
+  @media (max-width: 1000px) {
+    .shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .shelf,
+    .split-g,
+    .briefs2,
+    .split-s,
+    .split-w {
+      grid-template-columns: 1fr;
+    }
+    .split-g > .col + .col,
+    .split-s > .col + .col,
+    .split-w > .col + .col {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .briefs2 > .brief:nth-child(2) {
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+  }
+  /* dot plot used by the lead figure */
+  .dotG circle.pt { fill: var(--accent); }
+  .dotG:hover circle.pt { fill: var(--ink); }
+  .dotG circle.po { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+  .dotG:hover circle.po { stroke: var(--accent); }
+</style>
+
+<div class="sheet" lang="en">
+  <!-- ================= MASTHEAD ================= -->
+  <header>
+    <div class="ear">Tuesday, 8 December 2026 · No. 78 · Price: <span class="price">one bica</span></div>
+    <h1 class="nameplate"><a href="../" style="color:inherit;text-decoration:none"><span class="the">The</span>Cortegaça Chronicle</a></h1>
+    <div class="strip">
+      <span>Topic today: <b>Two Linux kernel flaws, one 21 years old, the other with a public exploit</b></span>
+      <span class="sep">✦</span>
+      <span>Weather · Aveiro <b>16°C</b> high, 4° low, morning fog, dry, light wind</span>
+      <span class="sep">✦</span>
+      <span>Magdeburg votes on a premier today</span>
+    </div>
+  </header>
+
+  <!-- ================= TOP BAND ================= -->
+  <div class="topband">
+    <aside class="rail">
+      <h3>Column One</h3>
+      <p>Technology leads on a public holiday. On Monday two serious Linux kernel flaws came out on the same day. One sat in the firewall code for 21 years; the other lets any local user take over another program's network port, and its proof of concept is already public. If you run Linux servers, patch this week.</p>
+      <p>Also today: Saxony-Anhalt's Landtag votes on a premier this morning, with the field down to three; hackers deface the Justice Ministry's website in Lisbon; Britain bans social media for under-16s; and Tidal deletes 29 million AI-made songs.</p>
+      <p class="sig">— The Editor</p>
+
+      <div class="mixhead">Today's edition</div>
+      <div class="mix">
+        <span class="lab">Cortegaça &amp; Aveiro</span>
+        <span class="barwrap"><span class="bar" style="width: 71.4%"></span><span class="n">5</span></span>
+
+        <span class="lab">Germany · Berlin</span>
+        <span class="barwrap"><span class="bar" style="width: 100%"></span><span class="n">7</span></span>
+
+        <span class="lab">Portugal · Porto</span>
+        <span class="barwrap"><span class="bar" style="width: 71.4%"></span><span class="n">5</span></span>
+
+        <span class="lab focus">✦ Technology</span>
+        <span class="barwrap"><span class="bar" style="width: 71.4%"></span><span class="n">5</span><span class="star">✦</span></span>
+
+        <span class="lab">Screen</span>
+        <span class="barwrap"><span class="bar" style="width: 57.1%"></span><span class="n">4</span></span>
+
+        <span class="lab">Arts</span>
+        <span class="barwrap"><span class="bar" style="width: 42.9%"></span><span class="n">3</span></span>
+
+        <span class="lab">Sound</span>
+        <span class="barwrap"><span class="bar" style="width: 57.1%"></span><span class="n">4</span></span>
+
+        <span class="lab">Now Streaming</span>
+        <span class="barwrap"><span class="bar" style="width: 28.6%"></span><span class="n">2</span></span>
+
+        <span class="lab">The World</span>
+        <span class="barwrap"><span class="bar" style="width: 71.4%"></span><span class="n">5</span></span>
+      </div>
+      <div class="mixcap">✦ today's focus — bar length is the story count</div>
+    </aside>
+
+    <article data-rk="09507c780dd6" id="art-1" class="lead">
+      <div class="eyebrow">Technology · Linux · Security</div>
+      <h1>
+        <a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/" target="_blank" rel="noopener" class="hl"
+          >A one-byte counter hid a hole in Linux firewalls for 21 years, and a second kernel flaw lets any user steal another program's port</a
+        >
+      </h1>
+      <p class="standfirst">Two Linux kernel flaws were disclosed on Monday. CVE-2026-139281 (CVSS 9.1), found by France's cyber-security agency ANSSI, lets specially built IPv6 packets get past stateful iptables and nftables rules on every kernel from 2.6.15 (January 2006) through 7.3. CVE-2026-143532 (CVSS 7.8) lets an unprivileged user take over a TCP service listening on 0.0.0.0 on any kernel since 4.11 (2017). Its proof of concept is public. Both are fixed in current stable kernels.</p>
+      <div class="byline">Orca Security · oss-security · Hacker News</div>
+
+      <figure class="fig">
+        <div class="figtitle">How long the bugs went unnoticed</div>
+        <div class="figsub">This week's two Linux flaws next to three famous long-lived bugs · hover for the details</div>
+        <div class="chartbox">
+<svg viewBox="0 0 574 250" role="img" aria-label="Years each flaw went unnoticed: Linux IPv6 conntrack bypass about 21 years (2006 to 2026); Linux TCP port hijack 9.6 years (2017 to 2026); for comparison Shellshock 25 years, Dirty COW 9 years, Heartbleed 2 years.">
+<text x="0" y="12" fill="#9c2b1e" font-family="'Old Standard TT',Georgia,serif" font-size="8.5" letter-spacing="1.2">YEARS FROM THE FAULTY CODE TO PUBLIC DISCLOSURE</text>
+<line x1="172.0" y1="22" x2="172.0" y2="206" stroke="#e2dacb" stroke-width="1"/>
+<text x="172.0" y="217" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8" text-anchor="middle">0</text>
+<line x1="244.0" y1="22" x2="244.0" y2="206" stroke="#e2dacb" stroke-width="1"/>
+<text x="244.0" y="217" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8" text-anchor="middle">5</text>
+<line x1="316.0" y1="22" x2="316.0" y2="206" stroke="#e2dacb" stroke-width="1"/>
+<text x="316.0" y="217" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8" text-anchor="middle">10</text>
+<line x1="388.0" y1="22" x2="388.0" y2="206" stroke="#e2dacb" stroke-width="1"/>
+<text x="388.0" y="217" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8" text-anchor="middle">15</text>
+<line x1="460.0" y1="22" x2="460.0" y2="206" stroke="#e2dacb" stroke-width="1"/>
+<text x="460.0" y="217" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8" text-anchor="middle">20</text>
+<line x1="532.0" y1="22" x2="532.0" y2="206" stroke="#e2dacb" stroke-width="1"/>
+<text x="532.0" y="217" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8" text-anchor="middle">25 yrs</text>
+<g class="barG win"><title>Linux IPv6 firewall bypass (CVE-2026-139281, CVSS 9.1): introduced in kernel 2.6.15, January 2006; disclosed December 2026 after about 21 years. Found by ANSSI.</title><rect x="0" y="24" width="574" height="32" fill="transparent"/><text x="0" y="37" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10.5" font-weight="700">IPv6 conntrack bypass</text><text x="0" y="49" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="7.5">CVE-2026-139281 · Linux 2.6.15 → 7.3</text><rect class="val" x="172" y="32" width="301.0" height="11"/><text x="468.0" y="41" fill="#f5f1e6" font-family="'PT Serif',Georgia,serif" font-size="9" text-anchor="end" font-weight="700">20.9 yrs · Jan 2006–Dec 2026</text></g>
+<g class="barG win"><title>Linux TCP port hijack (CVE-2026-143532, CVSS 7.8): introduced in v4.11 on 30 April 2017; disclosed 7 December 2026, after 9 years and 7 months.</title><rect x="0" y="58" width="574" height="32" fill="transparent"/><text x="0" y="71" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10.5" font-weight="700">TCP port hijack</text><text x="0" y="83" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="7.5">CVE-2026-143532 · Linux 4.11 → 7.4-rc3</text><rect class="val" x="172" y="66" width="138.2" height="11"/><text x="316.2" y="75" fill="#9c2b1e" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">9.6 yrs · Apr 2017–Dec 2026</text></g>
+<text x="0" y="104" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="7.5" letter-spacing="1">FOR COMPARISON</text>
+<g class="barG"><title>Shellshock (CVE-2014-6271): the Bash flaw dated back to 1989 and was disclosed in September 2014, about 25 years later.</title><rect x="0" y="108" width="574" height="32" fill="transparent"/><text x="0" y="121" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10.5" font-weight="700">Shellshock</text><text x="0" y="133" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="7.5">CVE-2014-6271 · GNU Bash</text><rect class="val" x="172" y="116" width="360.0" height="11"/><text x="527.0" y="125" fill="#f5f1e6" font-family="'PT Serif',Georgia,serif" font-size="9" text-anchor="end">25 yrs · 1989–Sep 2014</text></g>
+<g class="barG"><title>Dirty COW (CVE-2016-5195): Linux privilege escalation introduced in 2.6.22 (2007), disclosed October 2016, about nine years later.</title><rect x="0" y="142" width="574" height="32" fill="transparent"/><text x="0" y="155" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10.5" font-weight="700">Dirty COW</text><text x="0" y="167" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="7.5">CVE-2016-5195 · Linux 2.6.22</text><rect class="val" x="172" y="150" width="129.6" height="11"/><text x="307.6" y="159" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10">9 yrs · 2007–Oct 2016</text></g>
+<g class="barG"><title>Heartbleed (CVE-2014-0160): shipped in OpenSSL 1.0.1 in March 2012, disclosed April 2014, about two years later.</title><rect x="0" y="176" width="574" height="32" fill="transparent"/><text x="0" y="189" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10.5" font-weight="700">Heartbleed</text><text x="0" y="201" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="7.5">CVE-2014-0160 · OpenSSL 1.0.1</text><rect class="val" x="172" y="184" width="28.8" height="11"/><text x="206.8" y="193" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10">2 yrs · Mar 2012–Apr 2014</text></g>
+<text x="0" y="242" fill="#6b625a" font-family="'Old Standard TT',Georgia,serif" font-size="8">Bars start at zero · red: the two Linux flaws disclosed this week · hover for details.</text>
+</svg>
+        </div>
+        <figcaption>Sources: Orca Security advisory on CVE-2026-139281 (introduced in kernel 2.6.15, January 2006) and Juan Agustin Niccolini's oss-security post on CVE-2026-143532 (introduced in v4.11, 30 April 2017; disclosed 7 December 2026), both 7 December 2026. Comparison dates from the public CVE records and the projects' own advisories for Shellshock, Dirty COW and Heartbleed. Years are rounded.</figcaption>
+      </figure>
+
+      <div class="leadbody">
+        <p>The older flaw is in Netfilter's IPv6 fragment reassembly (nf_conntrack_reasm.c). A function there stores the offset of the "next header" byte in an 8-bit variable. If an attacker chains enough IPv6 extension headers to push the offset past 255 bytes, the value wraps to zero. Connection tracking then records a different port from the one the kernel actually delivers to. A packet can be logged as DNS on UDP port 53 and still arrive at port 9999. No login is needed and there is no race to win, so it works every time. Orca says almost every Linux server, VM or container that uses IPv6 with stateful firewall rules may be exposed; the module loads automatically when IPv6 filtering is set up. Fixed kernels are 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1. RHEL 8 is patched; Debian 12 and 13 and every supported Ubuntu kernel were still listed as vulnerable. If you cannot patch, disable IPv6 where it is not needed or drop IPv6 fragments at the network edge.</p>
+        <p>The newer flaw comes from a 2017 speed-up. When a program binds a port, the kernel checks it against every socket already on that port. To save time, it remembers one socket that passed and lets similar SO_REUSEPORT sockets skip the check. That shortcut ignores two options, SO_BINDTODEVICE and IPV6_V6ONLY. An attacker first binds a harmless IPv6-only socket next to a service on 0.0.0.0, then binds a second, conflicting socket that is waved through. With a little tuning it then receives all of the victim's new connections, while the real service keeps running and sees no error.</p>
+        <div class="pull">"All unpatched kernels are affected no matter the configuration they use."<span class="who">Juan Agustin Niccolini, oss-security, 7 December</span>
+        </div>
+        <p>Privileged ports below 1024 are out of its reach, but databases and app servers usually listen higher: the proof of concept targets MySQL's 3306. There is no clean workaround, and the kernel CNA recommends updating to 6.1.194, 6.6.164, 6.12.121, 6.18.67 or 7.3.8. Neither flaw had a reported in-the-wild attack by Monday night.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ================= LOCAL ================= -->
+  <section class="band">
+    <div class="banner"><h2>Cortegaça, Ovar &amp; the Ria</h2></div>
+    <div class="split-a">
+      <div class="col">
+        <article data-rk="dc8ed8f53fa3" id="art-2" class="feat">
+          <span class="kicker hot">Baixo Vouga · Water</span>
+          <h3>
+            <a href="https://www.noticiasdeaveiro.pt/conclusao-das-obras-da-ponte-acude-aponta-para-1o-trimestre-de-2027/" target="_blank" rel="noopener" class="hl"
+              >The Vouga weir-bridge at Cacia, built to keep the Ria's salt water off the farmland, should be finished early in 2027</a
+            >
+          </h3>
+          <p>The Aveiro region's council of municipalities (CIRA) now expects the €14.8 million ponte-açude on the Rio Novo do Príncipe to be finished in the first quarter of 2027. It will not open straight away: it needs testing and a plan for its gates, which the environment agency APA has to oversee. The structure has four vertical gates, a road viaduct and a control building. It is meant to stop the tide pushing salt water up the river onto the Baixo Vouga Lagunar, store fresh water for irrigation and improve conditions for wildlife.</p>
+          <p>It is CIRA's largest project and the biggest item in its 2027 budget of €64 million. The tidal dykes come next and are in "preparatory works". The wider flood-defence scheme for the lower Vouga, including the right-bank dyke, costs €23 million plus VAT. A €5.5 million rebuild of the Vouga's left bank at Cacia is due in April 2027.</p>
+          <p class="src">Notícias de Aveiro</p>
+        </article>
+      </div>
+      <div class="col">
+        <article data-rk="d5c9b9f462c4" id="art-3" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0">
+          <span class="kicker">Ovar · Rankings</span>
+          <h4>
+            <a href="https://www.ovarnews.pt/ovar-e-o-8-o-municipio-mais-competitivo-do-seu-escalao/" target="_blank" rel="noopener" class="hl"
+              >Ovar ranks eighth of 39 mid-sized municipalities for competitiveness</a
+            >
+          </h4>
+          <p>The Instituto Mais Liberdade ranking scores all 257 councils on 67 indicators; Ovar's group is towns of 50,000 to 100,000, led by Aveiro.</p>
+          <p class="src">OvarNews</p>
+        </article>
+        <article data-rk="715dded4c52a" id="art-4" class="brief">
+          <span class="kicker">Espinho · Air crash</span>
+          <h4>
+            <a href="https://www.ovarnews.pt/piloto-desaparecido-no-acidente-aereo-na-galiza-e-de-espinho/" target="_blank" rel="noopener" class="hl"
+              >The three missing from the light aircraft off Galicia are all from Espinho</a
+            >
+          </h4>
+          <p>The pilot, José Duarte, 27, was flying his brother and a young woman to Vigo. Spanish searchers are now using sonar and an underwater drone.</p>
+          <p class="src">OvarNews · JN</p>
+        </article>
+        <article data-rk="f99029c265dc" id="art-5" class="brief">
+          <span class="kicker">Ovar · Photography</span>
+          <h4>
+            <a href="https://www.ovarnews.pt/timea-ambrus-vence-concurso-de-fotografia-dos-amigos-do-caster/" target="_blank" rel="noopener" class="hl"
+              >A Hungarian wildlife photographer wins the Amigos do Cáster's contest</a
+            >
+          </h4>
+          <p>Timea Ambrus's "Mountain Peak" took the grand prize of "Ambiente, Imagens Dispersas", the Ovar association's environmental photo contest.</p>
+          <p class="src">OvarNews</p>
+        </article>
+        <article data-rk="294bf7cbcd9a" id="art-6" class="brief">
+          <span class="kicker">Aveiro · Roads</span>
+          <h4>
+            <a href="https://terrasdeaveiro.sapo.pt/noticias/prorrogado-prazo-do-concurso-do-eixo-rodoviario-aveiro-agueda" target="_blank" rel="noopener" class="hl"
+              >The Aveiro–Águeda road gets another 90 days to attract bidders</a
+            >
+          </h4>
+          <p>The international tender for the €109.3 million link is extended again, to 8 February 2027.</p>
+          <p class="src">Terras de Aveiro</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GERMANY ================= -->
+  <section class="band">
+    <div class="banner"><h2>Germany · Berlin &amp; Brandenburg</h2></div>
+    <div class="split-g">
+      <div class="col">
+        <article data-rk="5e7143e51183" id="art-7" class="feat">
+          <span class="kicker hot">Saxony-Anhalt · Election</span>
+          <h3>
+            <a href="https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-ministerpraesident-wahl-102.html" target="_blank" rel="noopener" class="hl"
+              >The SPD withdraws its candidate: Saxony-Anhalt votes on a premier today with three names, and SPD and Greens behind the CDU's Zieschang</a
+            >
+          </h3>
+          <p>On Monday evening the SPD's Petra Grimm-Benne pulled out of today's vote in Magdeburg. SPD and Greens now back the CDU's Tamara Zieschang, the outgoing interior minister, against the AfD's Ulrich Siegmund. The CDU group formally nominates her. Their stated aim is a single candidate all democratic groups can rally behind. The Left's group leader Eva von Angern is staying in, at least for the first round. According to the ARD, her party would vote for new elections if it came to that, even alongside the AfD.</p>
+          <p>The numbers have not changed. A winner needs 42 of the 83 seats in each of the first two rounds. The AfD has 39. CDU, SPD, Greens and Left also have 39 between them, and the five BSW members say they will abstain. The ballot is secret, with no debate beforehand. A second round must follow within seven days and can be held straight away. Large protests are planned outside the Landtag.</p>
+          <p class="src">tagesschau · MDR · rbb24</p>
+        </article>
+      </div>
+      <div class="col briefs2">
+          <article data-rk="6566f8cd199f" id="art-8" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0">
+            <span class="kicker">Pensions · Coalition</span>
+            <h4>
+              <a href="https://www.tagesschau.de/inland/innenpolitik/rentenpaket-verschoben-102.html" target="_blank" rel="noopener" class="hl"
+                >Merz's pension package slips into 2027</a
+              >
+            </h4>
+            <p>The cabinet will not pass it before Christmas after all. The new funded pension is still meant to start on 1 January 2028.</p>
+            <p class="src">tagesschau · dpa</p>
+          </article>
+          <article data-rk="a6c4b5217398" id="art-9" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0">
+            <span class="kicker">Berlin · Expo 2035</span>
+            <h4>
+              <a href="https://www.rbb24.de/politik/beitrag/2026/12/expoplaene-kollidieren-mit-windkraft-ausbau.html" target="_blank" rel="noopener" class="hl"
+                >Berlin's Senate votes on a World Expo bid today, on land also earmarked for wind turbines</a
+              >
+            </h4>
+            <p>The favoured site, 200 hectares of old sewage fields at Buchholz Nord in Pankow, is one of the last four places Berlin has for wind power.</p>
+            <p class="src">rbb24</p>
+          </article>
+          <article data-rk="019444136a84" id="art-10" class="brief">
+            <span class="kicker">Berlin · Charité</span>
+            <h4>
+              <a href="https://www.rbb24.de/wirtschaft/beitrag/2026/12/berlin-charite-tarifgespraeche-abgebrochen-gewerkschaft-verdi-mitte-virchow-benjamin-franklin.html" target="_blank" rel="noopener" class="hl"
+                >Charité breaks off talks with Verdi over nurses' staffing deal, and Verdi promises more strikes</a
+              >
+            </h4>
+            <p>The hospital has cancelled its 2021 workload agreement from the end of the year. It blames the health-insurance finance reform; Verdi says the cancellation is invalid.</p>
+            <p class="src">rbb24</p>
+          </article>
+          <article data-rk="5f385b1037de" id="art-11" class="brief">
+            <span class="kicker">Berlin · GDR crimes</span>
+            <h4>
+              <a href="https://www.rbb24.de/panorama/beitrag/2026/12/ddr-mord-stasi-urteil-traenenpalast-bhf-friedrichstrasse-berlin-bgh.html" target="_blank" rel="noopener" class="hl"
+                >The first murder conviction of a Stasi officer is now final</a
+              >
+            </h4>
+            <p>The Federal Court of Justice upheld the verdict on the 83-year-old for shooting a Polish man, Czesław K., at Friedrichstraße's "Tränenpalast" in 1974.</p>
+            <p class="src">rbb24</p>
+          </article>
+          <article data-rk="c5f50c3c5a88" id="art-12" class="brief">
+            <span class="kicker">Brandenburg · Police law</span>
+            <h4>
+              <a href="https://www.rbb24.de/politik/beitrag/2026/12/brandenburg-kabinett-verschiebt-polizeigesetz-sicherheit-beschluesse.html" target="_blank" rel="noopener" class="hl"
+                >Brandenburg puts off its new police law until 2027</a
+              >
+            </h4>
+            <p>It would allow police to search phones and computers remotely and make electronic tags easier to use.</p>
+            <p class="src">rbb24</p>
+          </article>
+          <article data-rk="9b342a8a4895" id="art-13" class="brief">
+            <span class="kicker">Industry · Audi</span>
+            <h4>
+              <a href="https://www.tagesschau.de/wirtschaft/unternehmen/audi-286.html" target="_blank" rel="noopener" class="hl"
+                >Audi keeps Neckarsulm, but its works council fears 12,500 more German jobs could go</a
+              >
+            </h4>
+            <p>The board approved a US plant. Neckarsulm gets a high-volume electric car, but only if costs come down "considerably and permanently".</p>
+            <p class="src">tagesschau · heise online</p>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTUGAL ================= -->
+  <section class="band">
+    <div class="banner"><h2>Portugal &amp; the Coast</h2></div>
+    <div class="split-b">
+      <div class="col">
+        <article data-rk="2fb601ad7de9" id="art-14" class="feat">
+          <span class="kicker hot">Lisbon · Cyberattack</span>
+          <h3>
+            <a href="https://observador.pt/2026/12/07/plataforma-online-do-ministerio-da-justica-hackeada-pagina-inicial-do-site-exibiu-caricatura-de-montenegro-seguro-e-ventura/" target="_blank" rel="noopener" class="hl"
+              >"Seized by Gothic Panda Enterprises": hackers deface the Justice Ministry's portal with a cartoon of Montenegro, Seguro and Ventura in one bed</a
+            >
+          </h3>
+          <p>On Monday evening the home page of the ministry's Plataforma Digital da Justiça briefly showed a cartoon of the prime minister, the president and the leader of the opposition lying in the same bed. Under it was a slogan: "Too many laws for those who have nothing, too much freedom for those who steal millions." In small print the page said it was "sponsored by Spinumviva, Lda", the Montenegro family firm at the centre of last year's political storm. The page was quickly replaced by a "maintenance" notice. At first the ministry would not say whether it had been attacked. Overnight it confirmed a cyberattack, and by early morning it expected the site back within hours.</p>
+          <p>The "Gothic Panda Enterprises" tag has appeared before on Portuguese sites, among them Porto City Hall and the Attorney General's Office. In late November it turned up on the websites of Andorra's police and the Diari d'Andorra. In none of these attacks has there been evidence that the hackers got at users' data.</p>
+          <p class="src">Observador · Antena 1 · RTP · Correio da Manhã</p>
+        </article>
+      </div>
+      <div class="col">
+        <article data-rk="45ceae1c2fbc" id="art-15" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0">
+          <span class="kicker">Councils · Taxes</span>
+          <h4>
+            <a href="https://observador.pt/2026/12/08/lei-das-financas-locais-quer-taxas-sobre-carros-poluentes-agua-desperdicada-e-comercio-online/" target="_blank" rel="noopener" class="hl"
+              >Councils could charge for wasted water and polluting cars under a draft local-finance law</a
+            >
+          </h4>
+          <p>It also adds a civil-protection fee and a share of tax on online sales. At least 75% of the water charge must go on fixing leaky pipes. The municipalities' association has until 20 December to respond.</p>
+          <p class="src">Observador · Lusa</p>
+        </article>
+        <article data-rk="39c9f8d6a689" id="art-16" class="brief">
+          <span class="kicker">Budget · Presidency</span>
+          <h4>
+            <a href="https://observador.pt/especiais/seguro-afasta-se-de-pedido-fiscalizacao-preventiva-do-oe-mas-mantem-em-aberto-recurso-ao-tc/" target="_blank" rel="noopener" class="hl"
+              >Seguro signals he won't send the 2027 budget to the Constitutional Court before it takes effect</a
+            >
+          </h4>
+          <p>Parliament sends him the budget on 9 December. A check before signing could leave Portugal on monthly emergency budgets in January; a review after it takes effect is still possible.</p>
+          <p class="src">Observador</p>
+        </article>
+        <article data-rk="640c2c85c6b2" id="art-17" class="brief">
+          <span class="kicker">Porto · Housing</span>
+          <h4>
+            <a href="https://www.rtp.pt/noticias/pais/arquitetos-siza-vieira-e-souto-de-moura-atentos-a-crise-da-habitacao_v1783986" target="_blank" rel="noopener" class="hl"
+              >Siza calls the housing crisis "unacceptable"</a
+            >
+          </h4>
+          <p>His fellow Porto Pritzker winner Souto de Moura says the protest camps have pushed the problem into public debate.</p>
+          <p class="src">RTP · JN</p>
+        </article>
+        <article data-rk="3a1976626a93" id="art-18" class="brief">
+          <span class="kicker">Porto · Matosinhos</span>
+          <h4>
+            <a href="https://viva-porto.pt/a-nova-exposicao-que-estreou-sobre-um-grande-icone-de-leca-da-palmeira/" target="_blank" rel="noopener" class="hl"
+              >The Leça lighthouse turns 100, with a show at Matosinhos' Museu da Memória</a
+            >
+          </h4>
+          <p>Photographs, documents and objects tell its history and honour generations of keepers; until 25 April.</p>
+          <p class="src">VIVA! Porto</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ================= AGENDA ================= -->
+    <div class="agenda">
+      <div class="agenda-head">
+        <h3>✦ The Diary — What's On</h3>
+        <span class="sub">Upcoming around Aveiro &amp; Porto</span>
+      </div>
+      <div class="agenda-grid">
+        <div data-rk="99df64352dc7" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">8</span><span class="wd">Tue</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1844563/glenn-miller-orchestra" target="_blank" rel="noopener" class="hl">Glenn Miller Orchestra</a></h4>
+            <div class="venue">Centro de Arte de Ovar · 17:00</div>
+            <p>The touring big band plays Miller's swing-era repertoire on the holiday afternoon.</p>
+          </div>
+        </div>
+        <div data-rk="2e8762608db0" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">8</span><span class="wd">Tue</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1792218/sara-correia-8-dezembro-18-00" target="_blank" rel="noopener" class="hl">Sara Correia</a></h4>
+            <div class="venue">Porto · Super Bock Arena · 18:00</div>
+            <p>The Lisbon fadista's arena show in the old Pavilhão Rosa Mota; on Monday she was also named for next year's Marés festival.</p>
+          </div>
+        </div>
+        <div data-rk="3799e3b44421" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">10</span><span class="wd">Thu</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1893893/shortcutz-ovar-sessao-113-noite-longa-salvaxe-salvxe" target="_blank" rel="noopener" class="hl">Shortcutz Ovar #113 · Noite Longa</a></h4>
+            <div class="venue">Centro Cívico de Cortegaça · 21:00</div>
+            <p>Ovar's short-film club brings its 113th session to Cortegaça, a "long night" built around Salvaxe, Salvaxe.</p>
+          </div>
+        </div>
+        <div data-rk="db248a744a20" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">10</span><span class="wd">Thu</span></div>
+          <div class="txt">
+            <h4><a href="https://www.serralves.pt/atividades-serralves/1012-conversa-com-kilos-e-filipa-loureiro/" target="_blank" rel="noopener" class="hl">Conversa com Kilos e Filipa Loureiro</a></h4>
+            <div class="venue">Porto · Museu de Serralves · 19:00</div>
+            <p>A talk inside the Jenny Holzer exhibition "Wrong Answers", which closes on 3 January.</p>
+          </div>
+        </div>
+        <div data-rk="041abed64cb2" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">11</span><span class="wd">Fri</span></div>
+          <div class="txt">
+            <h4><a href="https://www.noticiasdeaveiro.pt/danca-teatro-aveirense-apresenta-flamingo/" target="_blank" rel="noopener" class="hl">Flamingo</a></h4>
+            <div class="venue">Teatro Aveirense, Aveiro</div>
+            <p>Remy Tilburg's dance piece in which the dancers turn into flamingos, a poetic take on freedom, identity and evolution.</p>
+          </div>
+        </div>
+        <div data-rk="a1cd0675f03a" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">11</span><span class="wd">Fri</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1862486/efterklang" target="_blank" rel="noopener" class="hl">Efterklang</a></h4>
+            <div class="venue">Auditório de Espinho · Academia · 21:30</div>
+            <p>The Danish art-pop band plays just up the coast from Esmoriz.</p>
+          </div>
+        </div>
+        <div data-rk="63afcb0914f0" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">12</span><span class="wd">Sat</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1892061/a-descoberta-dos-cogumelos-no-pinhal-de-ovar" target="_blank" rel="noopener" class="hl">À descoberta dos cogumelos</a></h4>
+            <div class="venue">Pinhal de Ovar · 14:00</div>
+            <p>An afternoon walk looking for wild mushrooms in the pine forest between Ovar and the sea.</p>
+          </div>
+        </div>
+        <div data-rk="309b0642d1e4" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">12</span><span class="wd">Sat</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1844938/aurora-com-paixao" target="_blank" rel="noopener" class="hl">Aurora – (Com)Paixão</a></h4>
+            <div class="venue">Museu Júlio Dinis, Ovar · 16:00 · free</div>
+            <p>The last of three exhibitions on Aurora Gaia, who championed women's emancipation and the arts; on until 27 February.</p>
+          </div>
+        </div>
+        <div data-rk="8b421a578017" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">13</span><span class="wd">Sun</span></div>
+          <div class="txt">
+            <h4><a href="https://www.viralagenda.com/pt/events/1844939/o-quarto-rei-mago" target="_blank" rel="noopener" class="hl">O Quarto Rei Mago</a></h4>
+            <div class="venue">Museu Escolar Oliveira Lopes, Válega · 11:00 · €2</div>
+            <p>Teatromosca's 30-minute family play after Henry van Dyke's tale of Artaban, the wise man who missed the nativity.</p>
+          </div>
+        </div>
+        <div data-rk="d6285d3a0092" class="ev">
+          <div class="date"><span class="mo">Dec</span><span class="dy">13</span><span class="wd">Sun</span></div>
+          <div class="txt">
+            <h4><a href="https://www.serralves.pt/atividades-serralves/1312-amor-de-perdicao/" target="_blank" rel="noopener" class="hl">Amor de Perdição</a></h4>
+            <div class="venue">Porto · Casa do Cinema Manoel de Oliveira · 15:00</div>
+            <p>A screening in Serralves' complete Miguel Gomes retrospective, which includes films he chose himself.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CULTURE QUAD ================= -->
+  <section class="band">
+    <div class="banner"><h2>Machines, Screen, Art &amp; Sound</h2></div>
+    <div class="quad">
+      <div class="col">
+        <div class="colhead">Technology</div>
+        <article data-rk="60de57cd6fe6" id="art-19" class="feat">
+          <span class="kicker hot">UK · Age checks</span>
+          <h3>
+            <a href="https://www.heise.de/news/Soziale-Netze-und-Livestreaming-im-Vereinigten-Koenigreich-nur-mit-Altersnachweis-11552412.html" target="_blank" rel="noopener" class="hl"
+              >Britain bans social media for under-16s from May 2027, and prepares rules for VPNs next</a
+            >
+          </h3>
+          <p>From 26 May 2027, social networks may no longer hold accounts for under-16s in the UK, and under-16s may not livestream. That means checking the age of almost every user. The government says it is copying Australia's ban, which covered Instagram, YouTube, TikTok, Snapchat, Facebook and X, but will go wider: about 200 services, the BBC reports, including Reddit, Discord, Twitch, Pinterest and Threads. Signal and WhatsApp are exempt. Online games face partial limits.</p>
+          <p>Sixteen- and 17-year-olds must be shut out between midnight and 6am, with no notifications. Autoplay and personalised feeds must be off by default, though they can switch them back on. Rules due in July 2027 will restrict VPNs, possibly up to a ban, to stop teenagers getting round the checks.</p>
+          <p class="src">heise online · BBC</p>
+        </article>
+        <article data-rk="bd030e5df9fb" id="art-20" class="brief">
+          <span class="kicker">Open models · Europe</span>
+          <h4>
+            <a href="https://www.heise.de/news/Europaeische-KI-OpenEuroLLM-legt-erstes-Sprachmodell-offen-11550209.html" target="_blank" rel="noopener" class="hl"
+              >OpenEuroLLM releases Prelude 9B with its code, logs and most of its data</a
+            >
+          </h4>
+          <p>Trained on 1,024 GPUs of Bologna's Leonardo supercomputer in 35 languages; Apache 2.0, with a 262,000-token context.</p>
+          <p class="src">heise online</p>
+        </article>
+        <article data-rk="32109931676e" id="art-21" class="brief">
+          <span class="kicker">Breach · AI tools</span>
+          <h4>
+            <a href="https://www.heise.de/news/Datenleck-bei-DoorDash-274-Millionen-E-Mail-Adressen-betroffen-11552284.html" target="_blank" rel="noopener" class="hl"
+              >DoorDash breach: 274 million email addresses reach Have I Been Pwned</a
+            >
+          </h4>
+          <p>The company says the attackers used automated AI tools; no full bank or card details were taken.</p>
+          <p class="src">heise online</p>
+        </article>
+        <article data-rk="11d00cfd3673" id="art-22" class="brief">
+          <span class="kicker">Supply chain · Malware</span>
+          <h4>
+            <a href="https://www.heise.de/news/G-Skill-Downloads-schleusten-eine-Woche-lang-Backdoor-Trojaner-ein-11552157.html" target="_blank" rel="noopener" class="hl"
+              >G.Skill's own download site served a backdoor for a week</a
+            >
+          </h4>
+          <p>Its RGB lighting software, versions 1.00.31 to 1.00.38, was swapped between 30 November and 5 December.</p>
+          <p class="src">heise online · BleepingComputer</p>
+        </article>
+      </div>
+      <div class="col">
+        <div class="colhead">Screen</div>
+        <article data-rk="2bbb02b90b09" id="art-23" class="feat">
+          <span class="kicker hot">Golden Globes · Nominations</span>
+          <h3>
+            <a href="https://www.tagesschau.de/kultur/golden-globes-nominierungen-104.html" target="_blank" rel="noopener" class="hl"
+              >Rose (2026): Sandra Hüller earns two Golden Globe nominations, as Nolan's The Odyssey leads with nine</a
+            >
+          </h3>
+          <p class="meta">Historical drama · Markus Schleinzer · IMDb 7.5 · RT 96%</p>
+          <p>Hüller is up for best actress in a drama for Austrian director Markus Schleinzer's Rose, as a 17th-century woman who lives as a man. She is also nominated for supporting actress as Erika Mann, Thomas Mann's daughter, in Paweł Pawlikowski's Fatherland. Hans Zimmer could win his fourth Globe, for the score of Dune: Part Three.</p>
+          <p>Christopher Nolan's The Odyssey leads the film field with nine nominations, including drama, director, Matt Damon and Anne Hathaway. A24 has 18 nominations, more than any other studio, and Netflix has 32 across film and TV. The awards are on 10 January in Beverly Hills.</p>
+          <p class="src">tagesschau · IndieWire · Público · IMDb · Rotten Tomatoes</p>
+        </article>
+        <article data-rk="943ff5122547" id="art-24" class="brief">
+          <span class="kicker">Letterboxd · Deal</span>
+          <h4>
+            <a href="https://www.heise.de/news/New-York-Times-uebernimmt-Letterboxd-fuer-330-Millionen-US-Dollar-11552302.html" target="_blank" rel="noopener" class="hl"
+              >The New York Times buys Letterboxd for $330 million in cash</a
+            >
+          </h4>
+          <p>The film-logging network, started in New Zealand in 2011, has 35 million members and stays free and independent.</p>
+          <p class="src">heise online · RTP</p>
+        </article>
+        <article data-rk="7300315f021b" id="art-25" class="brief">
+          <span class="kicker">Trailer · Cannes winner</span>
+          <h4>
+            <a href="https://thefilmstage.com/the-dreamed-adventure-trailer-valeska-grisebachs-cannes-winner-arrives-this-march/" target="_blank" rel="noopener" class="hl"
+              >The Dreamed Adventure (2026): Valeska Grisebach's first film since Western is due in US cinemas in March</a
+            >
+          </h4>
+          <p class="meta">Drama · IMDb 6.5 · RT 91%</p>
+          <p>The Berlin director's Cannes Jury Prize winner is Bulgaria's Oscar entry.</p>
+          <p class="src">The Film Stage · IMDb · Rotten Tomatoes</p>
+        </article>
+        <article data-rk="5fe40fa49d32" id="art-26" class="brief">
+          <span class="kicker">Portugal · Box office</span>
+          <h4>
+            <a href="https://www.rtp.pt/noticias/cultura/cinemas-com-aumento-de-16-5-no-numero-de-espectadores-em-novembro_n1783955" target="_blank" rel="noopener" class="hl"
+              >Portuguese cinemas sold 16.5% more tickets in November</a
+            >
+          </h4>
+          <p>The film institute ICA counted 791,472 admissions, up on November 2025.</p>
+          <p class="src">RTP · ICA</p>
+        </article>
+      </div>
+      <div class="col">
+        <div class="colhead">Arts</div>
+        <article data-rk="53b62beeb8a6" id="art-27" class="feat">
+          <span class="kicker hot">London · Censorship</span>
+          <h3>
+            <a href="https://hyperallergic.com/nan-goldin-appalled-by-gaza-disclaimer-in-hayward-gallery-exhibition/" target="_blank" rel="noopener" class="hl"
+              >Nan Goldin is "appalled" that the Hayward Gallery hung a disclaimer outside her Gaza film</a
+            >
+          </h3>
+          <p>Goldin's "Gaza: Notes on a genocide" (2023–) is part of You Never Did Anything Wrong, her first solo institutional show in the UK in nearly 25 years. Outside it, London's Southbank Centre has put up a notice: "The views expressed and statements in this film are those of the artist and do not represent the views and opinions of the Southbank Centre." It describes the work as "documenting the human impact of conflict in Gaza".</p>
+          <p>Goldin told Hyperallergic a statement was "the only condition upon which the work could be shown". She had expected it at the exhibition's entrance, not beside that one piece. The Southbank has posted audience warnings before, but this is reportedly the first time it has hung a disclaimer next to a single work. She calls it "outrageous and unnecessary".</p>
+          <p class="src">Hyperallergic · ARTnews</p>
+        </article>
+        <article data-rk="7d0ea8187fce" id="art-28" class="brief">
+          <span class="kicker">Lisbon · Libraries</span>
+          <h4>
+            <a href="https://www.publico.pt/2026/12/07/culturaipsilon/noticia/jose-miguel-sardica-novo-directorgeral-biblioteca-nacional-portugal-2197453" target="_blank" rel="noopener" class="hl"
+              >Historian José Miguel Sardica takes over the Biblioteca Nacional</a
+            >
+          </h4>
+          <p>He replaces Diogo Ramada Curto on an interim basis until a new competition is held.</p>
+          <p class="src">Público · RTP</p>
+        </article>
+        <article data-rk="66b4569c0e57" id="art-29" class="brief">
+          <span class="kicker">Poetry · Archives</span>
+          <h4>
+            <a href="https://www.rtp.pt/noticias/pais/espolio-de-ary-dos-santos-entre-o-esquecido-e-o-desconhecido-no-dia-em-que-faria-90-anos_n1783849" target="_blank" rel="noopener" class="hl"
+              >Ary dos Santos would have turned 90; his papers are still not open to the public</a
+            >
+          </h4>
+          <p>The poet left his estate to the PCP in his will. It still has no space open to the public.</p>
+          <p class="src">RTP</p>
+        </article>
+      </div>
+      <div class="col">
+        <div class="colhead">Sound</div>
+        <article data-rk="f356f86e354c" id="art-30" class="feat">
+          <span class="kicker hot">Streaming · AI music</span>
+          <h3>
+            <a href="https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service/" target="_blank" rel="noopener" class="hl"
+              >Tidal starts deleting 29 million AI-made songs tomorrow</a
+            >
+          </h3>
+          <p>From 9 December, Tidal will remove every track it judges likely to be entirely AI-generated, an estimated 29 million. The purge will take a couple of weeks. Over the past three months about 43% of submitted tracks were flagged as fully AI-made, around 85,000 a day, and 96% of them were never played by a human. Fake albums under real names such as Pink Floyd's were what first made the company rethink.</p>
+          <p>Cutting off payments for AI tracks over the summer did not stop the flood. Tidal's head, Robert Andersen, told WIRED that "AI slop showing up in my feed" was among users' top complaints this year. He wants Tidal to be "one of the only safe havens" from it.</p>
+          <p class="src">Ars Technica · WIRED</p>
+        </article>
+        <article data-rk="d16841b75d17" id="art-31" class="brief">
+          <span class="kicker">Madeira · Live</span>
+          <h4>
+            <a href="https://sapo.pt/artigo/napa-apresentam-album-semitropico-no-porto-e-em-lisboa-6b16effffe173f2a74f7e532" target="_blank" rel="noopener" class="hl"
+              >NAPA take "Semitrópico" to the Casa da Música and the CCB</a
+            >
+          </h4>
+          <p class="meta">Pop · 16 Oct · 13 tracks · 47 min · <a class="sp" href="https://open.spotify.com/album/1xiZNq2nKPwevEr6J4OPjJ" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></p>
+          <p>The Madeiran band of the Eurovision song "Deslocado" (220 million streams) play Porto on 30 April and Lisbon on 5 June; tickets €26.</p>
+          <p class="src">SAPO</p>
+        </article>
+        <article data-rk="71d75861b33b" id="art-32" class="brief">
+          <span class="kicker">Comeback · Dischord</span>
+          <h4>
+            <a href="https://pitchfork.com/story/shudder-to-think-reveal-first-album-since-1997/" target="_blank" rel="noopener" class="hl"
+              >Shudder to Think announce their first album since 1997</a
+            >
+          </h4>
+          <p class="meta">Post-hardcore · out 26 Feb · Dischord · <a class="sp" href="https://open.spotify.com/search/Shudder%20to%20Think%20Yes%20Machine" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></p>
+          <p>The D.C. band's Yes Machine comes out on their original label.</p>
+          <p class="src">Pitchfork</p>
+        </article>
+      </div>
+    </div>
+    <div class="shelf">
+      <div class="col" data-sec="Screen">
+        <div class="minilist">
+          <h5>In Cinemas &amp; Festivals</h5>
+          <ul>
+            <li data-rk="c3133527e982"><span class="name">Goodbye South, Goodbye (1996)</span> · <span class="g">Crime drama</span> · Hou Hsiao-hsien's restored in 4K, in US cinemas from 1 Jan via Janus · IMDb 7.2 · RT 100%</li>
+            <li data-rk="39a4a17c9244"><span class="name">Fatherland (2026)</span> · <span class="g">Drama</span> · Pawlikowski, Hüller as Erika Mann; a Globe nomination · IMDb 7.3 · RT 93%</li>
+            <li data-rk="f62b1e970f35"><span class="name">Conversa-Açorda (2026)</span> · <span class="g">Comedy</span> · Miguel Góis directs three of the Gato Fedorento comedy troupe</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" data-sec="Arts">
+        <div class="minilist">
+          <h5>Now Open</h5>
+          <ul>
+            <li data-rk="ac5bc0fc4939"><span class="name">Biblioteca de Benfica — António Lobo Antunes</span> · Lisbon · the writer's 11,000 books and papers, some on show; opened Monday</li>
+            <li data-rk="c89abea1c868"><span class="name">Nan Goldin — You Never Did Anything Wrong</span> · Hayward Gallery, London · her first UK institutional solo show in nearly 25 years</li>
+            <li data-rk="97ef947e9fdf"><span class="name">Postal de Natal 2026</span> · Vida Ovar · children's Christmas cards from Ovar's schools; opens Thu 17 Dec, 18:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col" data-sec="Sound">
+        <article data-rk="291c3c15e8e7" id="art-33" class="brief radar">
+          <span class="kicker">Under the Radar</span>
+          <h4>
+            <a href="https://www.radioeins.de/programm/sendungen/mofr1013/interviews/oskar-haag.html" target="_blank" rel="noopener" class="hl"
+              >Oskar Haag</a
+            >
+          </h4>
+          <p class="meta">Indie singer-songwriter · Austria · ~250 Deezer fans · <a class="sp" href="https://open.spotify.com/artist/49vARgKsuzb4s19CB3hpOj" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></p>
+          <p>
+            <a href="https://open.spotify.com/artist/49vARgKsuzb4s19CB3hpOj" target="_blank" rel="noopener"><img class="featcov" src="https://i.scdn.co/image/ab67616100005174263bd972475b170b5a9a00b2" alt="" width="64" height="64" loading="lazy" /></a>An Austrian singer who went from bedroom to big stage without years of music school. The Beatles made him a music lover, his father taught him guitar, and he started writing songs in the first lockdown of 2020. When labels came calling after his first single, "Stargazing", he started his own instead. After the debut Teenage Lullabies (2023), his second album, Lost Cause, came out in September: emotional, unhurried songs. radioeins had him in for an interview last week.</p>
+          <p class="smallcaps-link"><a href="https://open.spotify.com/playlist/3GU6Bj6elMlagqlW7Xv59K" target="_blank" rel="noopener">Every pick so far ↗&#xFE0E;</a></p>
+        </article>
+      </div>
+      <div class="col" data-sec="Sound">
+        <div class="minilist">
+          <h5>New Releases</h5>
+          <ul>
+            <li data-rk="4170c076fa55"><a href="https://open.spotify.com/album/4L3rNOGiNwXAVy7q1drV8s" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e029fbf0ac08c2d7850fc0061d1" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Rockie Rode — Babylon</span> · <span class="g">Americana</span> · the New York songwriter's second album of 2026 · <a class="sp" href="https://open.spotify.com/album/4L3rNOGiNwXAVy7q1drV8s" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+            <li data-rk="60968bb0aff2"><a href="https://open.spotify.com/album/7czxyUfML5Ma88C0Wjgvkq" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e02e8e73f5838c4ce4ed2ce3fbc" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Starcleaner Reunion — Umbrella</span> · <span class="g">Indie pop</span> · a DIY debut Pitchfork likens to Stereolab · <a class="sp" href="https://open.spotify.com/album/7czxyUfML5Ma88C0Wjgvkq" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+            <li data-rk="2151e32ec2e0"><a href="https://open.spotify.com/album/1klnZYqw7rMDLendqpetLm" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e02e2eb70a7d51106945c7ef530" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Belly Gang Kushington — GOOD DOPE SELL ITSELF</span> · <span class="g">Trap</span> · the Atlanta rapper's second album · <a class="sp" href="https://open.spotify.com/album/1klnZYqw7rMDLendqpetLm" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+            <li data-rk="491d86c2c21f"><span class="cov"></span><span class="name">Various Artists — TELLUS: The Audio Cassette Magazine, Vol. 1</span> · <span class="g">Avant-garde</span> · early-80s Downtown New York tapes, Sonic Youth to James Tenney; The Quietus · <a class="sp" href="https://open.spotify.com/search/Various%20Artists%20TELLUS%3A%20The%20Audio%20Cassette%20Magazine%2C%20Vol.%201" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+            <li data-rk="09c4d04d9832"><a href="https://open.spotify.com/album/4hXdSScuXDeJWbaeZ6KTPH" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e02692d5986440d61df02bde426" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Dawuna — Love's Arp</span> · <span class="g">Experimental neo-soul</span> · Baltimore; on Bandcamp Daily's albums of 2026 · <a class="sp" href="https://open.spotify.com/album/4hXdSScuXDeJWbaeZ6KTPH" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+            <li data-rk="7780c85ef624"><a href="https://open.spotify.com/album/5wpfyoOxAVSVtzszRHVcIZ" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e02b89878a9b4cf4b7b71625711" alt="" width="44" height="44" loading="lazy" /></a><span class="name">feeble little horse — bitknot</span> · <span class="g">Experimental pop</span> · Pittsburgh; on Bandcamp Daily's albums of 2026 · <a class="sp" href="https://open.spotify.com/album/5wpfyoOxAVSVtzszRHVcIZ" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+          </ul>
+        </div>
+        <p class="smallcaps-link"><a href="https://open.spotify.com/playlist/2ZraKr6wDKnPHGmxBYg9eA" target="_blank" rel="noopener">Today's playlist on Spotify ↗&#xFE0E;</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= NOW STREAMING ================= -->
+  <section class="band">
+    <div class="banner"><h2>Now Streaming</h2></div>
+    <div class="split-s">
+      <div class="col">
+        <article data-rk="b43822071a25" id="art-34" class="feat">
+          <span class="kicker hot">Netflix · K-drama</span>
+          <h3>
+            <a href="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-this-week-december-7-to-13-2026/" target="_blank" rel="noopener" class="hl"
+              >Tantara (2026): Song Hye-kyo and Gong Yoo lead the year's biggest K-drama launch, set in 1970s Korean showbiz</a
+            >
+          </h3>
+          <p class="meta">Period drama · 22 episodes in three parts · Netflix worldwide · Part 1 Fri 11 Dec</p>
+          <p>Tantara follows a group of friends in the Korean entertainment business of the 1970s who will do whatever it takes to make it. What's on Netflix calls it easily the biggest K-drama launch of the year, pairing two of its biggest stars.</p>
+          <p>Don't plan a weekend binge. Netflix is releasing the 22 episodes in three batches: Part 1 on Friday, Part 2 on 18 December and the last part on Christmas Day. As a Netflix original it arrives in Portugal and Germany the same day. It is too new for IMDb or Rotten Tomatoes scores.</p>
+          <p class="src">What's on Netflix</p>
+        </article>
+      </div>
+      <div class="col">
+        <article data-rk="735a4ba0618b" id="art-35" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0">
+          <span class="kicker">Netflix · Film</span>
+          <h4>
+            <a href="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-this-week-december-7-to-13-2026/" target="_blank" rel="noopener" class="hl"
+              >Bad Day (2026): Cameron Diaz as a single mother keeping one promise on the worst day of her life</a
+            >
+          </h4>
+          <p class="meta">Drama · Netflix · Fri 11 Dec</p>
+          <p>A Netflix original with Danielle Brooks, Ed O'Neill and Mark Duplass.</p>
+          <p class="src">What's on Netflix</p>
+        </article>
+      </div>
+    </div>
+    <div class="streamlist">
+      <h5>New This Week</h5>
+      <ul>
+        <li data-rk="3e3a71328dfb"><span class="name">The Baddest Speechwriter of All (2026)</span> · Netflix · Tue 8 Dec · <span class="g">Documentary</span> · Clarence B. Jones, who wrote with Martin Luther King Jr.</li>
+        <li data-rk="2697ca22e3db"><span class="name">Grifters (2026)</span> · Netflix · Wed 9 Dec · <span class="g">Crime series</span> · Brazilian, about a flashy young online scammer</li>
+        <li data-rk="f1062b0e16e2"><span class="name">Longlegs (2024)</span> · Netflix US · catalogue · Thu 10 Dec · <span class="g">Horror thriller</span> · Maika Monroe, Nicolas Cage · IMDb 6.5 · RT 85%</li>
+        <li data-rk="283db3e2b652"><span class="name">Proxies (2026)</span> · Netflix · Fri 11 Dec · <span class="g">Mystery thriller</span> · Spanish, with Eduard Fernández and Mario Casas</li>
+      </ul>
+      <div class="streamcap">Dates are What's on Netflix's US listings; Netflix originals launch worldwide the same day, licensed titles may not be on Netflix in Portugal or Germany.</div>
+    </div>
+  </section>
+  <!-- ================= WORLD ================= -->
+  <section class="band">
+    <div class="banner"><h2>The World</h2></div>
+    <div class="split-w">
+      <div class="col">
+        <article data-rk="8cd82e1fe312" id="art-36" class="feat">
+          <span class="kicker hot">US · Shutdown</span>
+          <h3>
+            <a href="https://www.bbc.co.uk/news/articles/cmn503dlkgezo" target="_blank" rel="noopener" class="hl"
+              >Hegseth drafts an order to halt all US help to Ukraine and start pulling troops out of Europe if Washington shuts down on Friday</a
+            >
+          </h3>
+          <p>US government funding runs out on Friday 11 December. A draft directive from Defence Secretary Pete Hegseth, seen by Reuters, would then suspend "all activities in support of Ukraine" by US European Command and the whole defence department. It would also order EUCOM, which covers about 50 countries and territories, to "begin redeployment" of some troops, citing "insufficient funding". It does not say how many soldiers or which countries. The US has an estimated 80,000 to 100,000 military personnel in Europe.</p>
+          <p>The memo follows President Trump's threat to bring troops home and cut foreign aid unless Congress agrees a budget. It is meant to pressure both parties. It would be the fourth shutdown since he returned to office. NATO's Mark Rutte said the alliance would not pull its forces out of eastern Europe.</p>
+          <p class="src">BBC · Reuters · tagesschau · Observador</p>
+        </article>
+      </div>
+      <div class="col">
+        <article data-rk="d1c4fa67f9f4" id="art-37" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0">
+          <span class="kicker">Iran · Shipping</span>
+          <h4>
+            <a href="https://observador.pt/2026/12/07/irao-reporta-quatro-petroleiros-em-chamas-apos-atingirem-minas/" target="_blank" rel="noopener" class="hl"
+              >Iran says four tankers hit mines and caught fire in the Strait of Hormuz</a
+            >
+          </h4>
+          <p>The US is blockading Iranian ports and escorting tankers along Oman's coast; nuclear talks are stuck.</p>
+          <p class="src">Observador · Lusa</p>
+        </article>
+        <article data-rk="a183b5293532" id="art-38" class="brief">
+          <span class="kicker">China · Trade</span>
+          <h4>
+            <a href="https://www.reuters.com/world/chinas-november-exports-grow-302-yy-trade-surplus-hits-116-trillion-2026-12-08/" target="_blank" rel="noopener" class="hl"
+              >China's exports jump 30.2% in November and its trade surplus hits a record $1.16 trillion</a
+            >
+          </h4>
+          <p>Demand for AI hardware is driving the surge.</p>
+          <p class="src">Reuters</p>
+        </article>
+        <article data-rk="a17be47bc22f" id="art-39" class="brief">
+          <span class="kicker">Syria · Two years on</span>
+          <h4>
+            <a href="https://www.bbc.co.uk/news/articles/c6kgremdd4rdo" target="_blank" rel="noopener" class="hl"
+              >Two years after Assad fell, many Syrians say life has got harder</a
+            >
+          </h4>
+          <p>The country is calmer and freer under President Ahmed al-Sharaa, but there is little money, few jobs and little help.</p>
+          <p class="src">BBC</p>
+        </article>
+        <article data-rk="2bd726458c6a" id="art-40" class="brief">
+          <span class="kicker">Nigeria · Health</span>
+          <h4>
+            <a href="https://www.bbc.co.uk/news/articles/c8e39dwndrelo" target="_blank" rel="noopener" class="hl"
+              >The WHO declares Nigeria free of Ebola</a
+            >
+          </h4>
+          <p>42 days passed with no onward spread of the Bundibugyo strain beyond one imported case.</p>
+          <p class="src">BBC</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="colophon">The Cortegaça Chronicle · printed for one reader · Cortegaça, Ovar<br />Tuesday, 8 December 2026 · No. 78</div>
+  <div class="archive"><a href="../">Front page</a> · <a href="../archive.html">All editions</a> · <a href="../music.html">Music</a> · <a href="../festas.html">Festas</a></div>
+</div>
