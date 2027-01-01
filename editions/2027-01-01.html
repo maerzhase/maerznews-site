@@ -1,0 +1,1295 @@
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>
+<title>The Cortegaça Chronicle</title>
+<!-- og:start -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta name="description" content="The Cortegaça Chronicle, No. 102, Friday, 1 January 2027. The Lisbon-born neurologist, author of Descartes’ Error and one of the most widely known Portuguese scientists in the world, died on the last …" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="The Cortegaça Chronicle" />
+<meta property="og:title" content="António Damásio, who gave emotion its place in reason, dies at 82" />
+<meta property="og:description" content="The Cortegaça Chronicle, No. 102, Friday, 1 January 2027. The Lisbon-born neurologist, author of Descartes’ Error and one of the most widely known Portuguese scientists in the world, died on the last …" />
+<meta property="og:url" content="https://daily.m3000.io/editions/2027-01-01.html" />
+<meta property="og:image" content="https://daily.m3000.io/og/2027-01-01.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9bcffaa37f744999a4324ed20d590fbb"}'></script>
+<script defer src="../reactions.js" data-api="https://daily-reaction.m3000.io"></script>
+<!-- og:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap"
+/>
+<style>
+  :root {
+    --paper: #f5f1e6;
+    --paper-2: #efe9da;
+    --ink: #1b1917;
+    --ink-2: #403a34;
+    --ink-3: #6b625a;
+    --rule: #c9bfae;
+    --rule-2: #a89c88;
+    --accent: #9c2b1e;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PT Serif", Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    padding-block: 26px;
+    padding-left: 16px;
+    padding-right: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  p {
+    text-wrap: pretty;
+    orphans: 3;
+    widows: 3;
+    margin: 0 0 0.72em;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover .hl,
+  a:hover.hl {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  /* ---------- MASTHEAD ---------- */
+  .ear {
+    border-top: 1px solid var(--rule-2);
+    border-bottom: 1px solid var(--rule-2);
+    padding: 5px 0;
+    text-align: center;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .ear .price {
+    color: var(--accent);
+  }
+  .nameplate {
+    text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 10.5vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0.26em 0 0.2em;
+    color: var(--ink);
+  }
+  .nameplate .the {
+    display: block;
+    font-size: 0.24em;
+    font-weight: 400;
+    letter-spacing: 0.44em;
+    text-transform: uppercase;
+    margin-bottom: 0.5em;
+    color: var(--ink-2);
+  }
+  .strip {
+    border-top: 3px double var(--rule-2);
+    border-bottom: 3px double var(--rule-2);
+    padding: 7px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 18px;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .strip b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .strip .sep {
+    color: var(--rule-2);
+  }
+
+  /* ---------- TOP BAND ---------- */
+  .topband {
+    display: grid;
+    grid-template-columns: 238px 1fr;
+    gap: 0 26px;
+    margin-top: 22px;
+  }
+  .rail {
+    border: 1px solid var(--rule-2);
+    padding: 14px 14px 16px;
+    align-self: start;
+    background: var(--paper-2);
+  }
+  .rail h3 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 1px solid var(--rule-2);
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .rail p {
+    font-size: 0.845rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .rail .sig {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 14px;
+  }
+  .mixhead {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-top: 2px solid var(--ink);
+    padding-top: 8px;
+    margin-bottom: 9px;
+    color: var(--ink);
+  }
+  .mix {
+    display: grid;
+    grid-template-columns: 106px 1fr;
+    gap: 5px 8px;
+    align-items: center;
+  }
+  .mix .lab {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.655rem;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    line-height: 1.15;
+  }
+  .mix .lab.focus {
+    color: var(--accent);
+  }
+  .mix .barwrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mix .bar {
+    height: 9px;
+    background: var(--ink);
+    display: block;
+  }
+  .mix .n {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .mix .star {
+    color: var(--accent);
+    font-size: 0.66rem;
+  }
+  .mixcap {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.61rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    margin-top: 9px;
+    text-align: left;
+    line-height: 1.35;
+  }
+
+  /* ---------- LEAD ---------- */
+  .eyebrow {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .lead h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5.1vw, 3.35rem);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    margin-bottom: 0.22em;
+  }
+  .standfirst {
+    font-size: 1.06rem;
+    color: var(--ink-2);
+    font-style: italic;
+    line-height: 1.45;
+    margin-bottom: 0.6em;
+    max-width: 60ch;
+  }
+  .byline {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 0;
+    margin-bottom: 16px;
+  }
+  .leadbody {
+    columns: 2;
+    column-gap: 28px;
+    column-rule: 1px solid var(--rule);
+  }
+  .leadbody p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .leadbody p:first-of-type::first-letter {
+    float: left;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: 3.55em;
+    line-height: 0.78;
+    padding: 0.06em 0.09em 0 0;
+    color: var(--ink);
+  }
+  .pull {
+    break-inside: avoid;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule-2);
+    padding: 9px 0 11px;
+    margin: 6px 0 12px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .pull .who {
+    display: block;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-style: normal;
+    font-size: 0.63rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 7px;
+  }
+
+  /* ---------- FIGURE / CHART ---------- */
+  figure.fig {
+    margin: 0 0 18px;
+    border-top: 2px solid var(--ink);
+    padding-top: 10px;
+  }
+  figure.fig .figtitle {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  figure.fig .figsub {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .chartbox {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .chartbox svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 330px;
+  }
+  figcaption {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.63rem;
+    letter-spacing: 0.03em;
+    line-height: 1.45;
+    color: var(--ink-3);
+    text-align: left;
+    margin-top: 7px;
+    border-top: 1px solid var(--rule);
+    padding-top: 6px;
+  }
+  .barG rect.val {
+    fill: var(--ink);
+  }
+  .barG:hover rect.val {
+    fill: var(--accent);
+  }
+  .barG.win rect.val {
+    fill: var(--accent);
+  }
+  .barG.win:hover rect.val {
+    fill: var(--ink);
+  }
+  .barG rect.valo {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+  .barG:hover rect.valo {
+    stroke: var(--accent);
+  }
+  .barG.win rect.valo {
+    stroke: var(--accent);
+  }
+  .barG.win:hover rect.valo {
+    stroke: var(--ink);
+  }
+
+  /* ---------- SECTION BANDS ---------- */
+  .band {
+    margin-top: 30px;
+  }
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .banner::before,
+  .banner::after {
+    content: "";
+    flex: 1;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: 2px;
+  }
+  .banner h2 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: clamp(0.78rem, 2.1vw, 0.95rem);
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .feat h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.38rem, 2.8vw, 1.82rem);
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    margin-bottom: 0.3em;
+  }
+  .feat p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    font-size: 1rem;
+  }
+  .brief {
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    margin-top: 12px;
+  }
+  .brief h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.045rem;
+    line-height: 1.17;
+    margin-bottom: 0.25em;
+  }
+  .brief p {
+    font-size: 0.915rem;
+    color: var(--ink-2);
+    line-height: 1.46;
+  }
+  .kicker {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.63rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .kicker.hot {
+    color: var(--accent);
+  }
+  .src {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 5px;
+  }
+
+  .split-a {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 0 28px;
+  }
+  .split-b {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 0 28px;
+  }
+  .split-c {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 0 24px;
+  }
+  .split-a > .col + .col,
+  .split-b > .col + .col,
+  .split-c > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+  .split-c > .col + .col {
+    padding-left: 24px;
+  }
+  .quad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 22px;
+  }
+  .quad > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 22px;
+  }
+  .colhead {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.67rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+  .quad .feat h3 {
+    font-size: 1.18rem;
+    line-height: 1.15;
+  }
+  .quad .feat p,
+  .quad .brief p {
+    font-size: 0.875rem;
+    text-align: left;
+    hyphens: none;
+  }
+  .quad .brief h4 {
+    font-size: 0.98rem;
+  }
+
+  /* ---------- LISTS (Now Open / New Releases / Cinemas) ---------- */
+  .minilist {
+    border-top: 2px solid var(--ink);
+    margin-top: 16px;
+    padding-top: 8px;
+  }
+  .minilist h5 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .minilist ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .minilist li {
+    border-bottom: 1px dotted var(--rule-2);
+    padding: 6px 0;
+    font-size: 0.845rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .minilist li:last-child {
+    border-bottom: 0;
+  }
+  .minilist .name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .sheet article p.meta {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    line-height: 1.4;
+    text-align: left;
+    margin: 0 0 6px;
+  }
+  .g {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ---------- NOW STREAMING ---------- */
+  .streamlist {
+    border-top: 2px solid var(--ink);
+    margin-top: 18px;
+    padding-top: 8px;
+  }
+  .streamlist h5 {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .streamlist ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 3;
+    column-gap: 26px;
+  }
+  .streamlist li {
+    break-inside: avoid;
+    border-bottom: 1px dotted var(--rule-2);
+    padding: 6px 0;
+    font-size: 0.845rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .streamlist .name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .streamcap {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.61rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ---------- AGENDA ---------- */
+  .agenda {
+    border-top: 3px double var(--ink);
+    border-bottom: 3px double var(--ink);
+    margin-top: 26px;
+    padding: 14px 0 16px;
+  }
+  .agenda-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-bottom: 14px;
+  }
+  .agenda-head h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+    letter-spacing: -0.01em;
+  }
+  .agenda-head .sub {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+  }
+  .agenda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 26px;
+  }
+  .ev {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 0 14px;
+    border-top: 1px solid var(--rule);
+    padding: 11px 0;
+  }
+  .agenda-grid > .ev:nth-child(1),
+  .agenda-grid > .ev:nth-child(2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .agenda-grid > .ev:nth-child(even) {
+    border-left: 1px solid var(--rule);
+    padding-left: 26px;
+  }
+  .ev .date {
+    text-align: center;
+  }
+  .ev .mo {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+  }
+  .ev .dy {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 2.35rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.34em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ev .wd {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: block;
+  }
+  .ev .txt {
+    min-width: 0;
+    border-left: 1px solid var(--rule);
+    padding-left: 14px;
+  }
+  .ev .txt h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .ev .venue {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.63rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .ev.off h4 {
+    text-decoration: line-through;
+    color: var(--ink-3);
+  }
+  .ev .ctx {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.42;
+    margin: 0;
+  }
+
+  .colophon {
+    border-top: 1px solid var(--rule-2);
+    margin-top: 30px;
+    padding-top: 12px;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1000px) {
+    .quad {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+    }
+    .quad > .col:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .quad > .col:nth-child(4) {
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .topband {
+      grid-template-columns: 210px 1fr;
+      gap: 0 22px;
+    }
+    .streamlist ul {
+      columns: 2;
+    }
+  }
+  @media (max-width: 860px) {
+    body {
+      font-size: 15.5px;
+    }
+    .topband {
+      grid-template-columns: 1fr;
+    }
+    .rail {
+      margin-bottom: 22px;
+    }
+    .leadbody {
+      columns: 1;
+    }
+    .split-a,
+    .split-b,
+    .split-c,
+    .quad {
+      grid-template-columns: 1fr;
+    }
+    .split-a > .col + .col,
+    .split-b > .col + .col,
+    .split-c > .col + .col,
+    .quad > .col + .col,
+    .quad > .col:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .agenda-grid {
+      grid-template-columns: 1fr;
+    }
+    .agenda-grid > .ev:nth-child(even) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .agenda-grid > .ev:nth-child(2) {
+      border-top: 1px solid var(--rule);
+      padding-top: 11px;
+    }
+    .streamlist ul {
+      columns: 1;
+    }
+    .leadbody p,
+    .feat p {
+      text-align: left;
+      hyphens: none;
+    }
+    .banner h2 {
+      white-space: normal;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  .seg:hover rect {
+    opacity: 0.82;
+  }
+
+  /* ---------- TIMELINE (lead figure) ---------- */
+  .tl circle.pt {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+  .tl g:hover circle.pt {
+    fill: var(--accent);
+  }
+  .tl g.win circle.pt {
+    fill: var(--accent);
+  }
+  .tl g.win:hover circle.pt {
+    fill: var(--ink);
+  }
+  .tl g {
+    cursor: default;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .archive {
+    border-top: 1px solid var(--rule-2);
+    border-bottom: 1px solid var(--rule-2);
+    margin-top: 14px;
+    padding: 6px 0;
+    text-align: center;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .archive a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    color: var(--ink);
+    padding: 0 3px;
+    hyphens: none;
+    word-break: break-word;
+  }
+
+  .statrow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 10px 0 4px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .statrow .st {
+    padding: 8px 10px 7px;
+    min-width: 0;
+  }
+  .statrow .st + .st {
+    border-left: 1px solid var(--rule);
+  }
+  .statrow .num {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .statrow .lbl {
+    display: block;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    line-height: 1.35;
+    margin-top: 3px;
+  }
+  @media (max-width: 560px) {
+    .statrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .statrow .st:nth-child(3) { border-left: 0; }
+    .statrow .st:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  }
+  .tl circle.ptx {
+    fill: var(--paper);
+    stroke: var(--ink-3);
+    stroke-width: 1.4;
+  }
+  .tl g:hover circle.ptx {
+    stroke: var(--accent);
+  }
+  /* ---------- SPOTIFY LINKS, COVERS, UNDER THE RADAR ---------- */
+  a.sp {
+    color: var(--ink-3);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  a.sp:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink-3);
+  }
+  .minilist li:has(.cov) {
+    position: relative;
+    padding-left: 54px;
+    min-height: 58px;
+  }
+  .minilist li .cov {
+    position: absolute;
+    left: 0;
+    top: 7px;
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    background: var(--paper-2);
+  }
+  img.featcov {
+    float: left;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    margin: 4px 12px 6px 0;
+    background: var(--paper-2);
+  }
+  .smallcaps-link {
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 8px 0 0;
+    text-align: left;
+  }
+  .smallcaps-link a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .brief::after,
+  .feat::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  /* ---------- HOUSE RULES (2026-11-23): double rules, links, shelf ---------- */
+  .strip {
+    border: 0;
+    padding: 0;
+    row-gap: 7px;
+  }
+  .strip::before,
+  .strip::after {
+    content: "";
+    display: block;
+    flex: 0 0 100%;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: 2px;
+  }
+  .agenda {
+    border: 0;
+    padding: 0;
+  }
+  .agenda::before,
+  .agenda::after {
+    content: "";
+    display: block;
+    height: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: 2px;
+  }
+  .agenda::before {
+    margin-bottom: 14px;
+  }
+  .agenda::after {
+    margin-top: 16px;
+  }
+  .sheet a:not(.hl):not(:has(img, .cov)) {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-2);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .sheet a:not(.hl):not(:has(img, .cov)):hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+  .sheet a.sp {
+    border-bottom: 0;
+  }
+  .sheet p.smallcaps-link {
+    font-size: 0.64rem;
+  }
+  .minilist h5,
+  .streamlist h5 {
+    margin: 0 0 8px;
+  }
+  .minilist li span.cov {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .minilist li span.cov::after {
+    content: "\266A\FE0E";
+    font: 1.1rem/1 Georgia, serif;
+    color: var(--rule-2);
+  }
+  /* the culture shelf: lists and Under the Radar under the four story columns */
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 22px;
+  }
+  .shelf > .col {
+    min-width: 0;
+  }
+  .shelf .minilist {
+    margin-top: 0;
+  }
+  .shelf .minilist + .minilist {
+    margin-top: 14px;
+  }
+  .shelf .radar {
+    border-top: 2px solid var(--ink);
+    padding-top: 8px;
+    margin: 0;
+  }
+  .shelf .radar > .kicker,
+  .shelf .radar > .rx-head {
+    display: block;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin: 0 0 8px;
+  }
+  .shelf .radar > .rx-head .kicker {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  .shelf .radar h4 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .shelf .radar p:not(.meta):not(.smallcaps-link) {
+    font-size: 0.845rem;
+    line-height: 1.45;
+    text-align: left;
+    hyphens: none;
+  }
+  .shelf .radar img.featcov {
+    width: 64px;
+    height: 64px;
+  }
+  /* Germany: feature left, briefs as a 2-up grid on the right */
+  .split-g {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 0 28px;
+  }
+  .split-g > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+  .briefs2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    align-content: start;
+  }
+  .briefs2 > .brief:nth-child(-n + 2) {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  /* Now Streaming and World get splits of their own */
+  .split-s {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 0 30px;
+  }
+  .split-w {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 0 28px;
+  }
+  .split-s > .col + .col,
+  .split-w > .col + .col {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+  .fac rect.box {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1;
+  }
+  .fac g.eu rect.box {
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  .fac g:hover rect.box {
+    stroke: var(--accent);
+  }
+  .fac g.win rect.box {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .tl g.seg:hover rect {
+    stroke: var(--accent);
+  }
+  @media (max-width: 1000px) {
+    .shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .shelf,
+    .split-g,
+    .briefs2,
+    .split-s,
+    .split-w {
+      grid-template-columns: 1fr;
+    }
+    .split-g > .col + .col,
+    .split-s > .col + .col,
+    .split-w > .col + .col {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .briefs2 > .brief:nth-child(2) {
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+  }
+  /* dot plot used by the lead figure */
+  .dotG circle.pt { fill: var(--accent); }
+  .dotG:hover circle.pt { fill: var(--ink); }
+  .dotG circle.po { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+  .dotG:hover circle.po { stroke: var(--accent); }
+  .shelf.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .shelf.s3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .shelf.s3 { grid-template-columns: 1fr; } }
+
+.sheet .locator{margin:6px 0 2px}.sheet .locator svg{width:100%;height:auto;display:block}
+.sheet .locator .ln{stroke:#1b1917;stroke-width:1;stroke-dasharray:3 3;fill:none}
+.sheet .locator .dot{fill:#1b1917}.sheet .locator .dot.hot{fill:#9c2b1e}
+.sheet .locator text{font-family:'PT Serif',Georgia,serif;font-size:11px;fill:#1b1917}
+.sheet .locator text.mut{fill:#6d665c;font-size:10px;font-style:italic}
+</style>
+<div class="sheet" lang="en">
+<header>
+<div class="ear">Friday, 1 January 2027 · No. 102 · Price: <span class="price">one bica</span></div>
+<h1 class="nameplate"><a href="../" style="color:inherit;text-decoration:none"><span class="the">The</span>Cortegaça Chronicle</a></h1>
+<div class="strip"><span>Topic today: <b>reason and feeling</b></span><span class="sep">✦</span><span>Weather · Aveiro: <b>light rain, 8–14 °C</b>, gentle wind; wetter and windier on Saturday</span><span class="sep">✦</span><span>Furadouro walk to the beach, 09:30</span></div>
+</header>
+<div class="topband">
+<aside class="rail"><h3>Column One</h3><p>Happy New Year. The first paper of 2027 opens with a goodbye: António Damásio spent a career showing that we think with our feelings as well as against them.</p><p>Closer to home the year starts in song, as Ovar’s troupes get ready for the Reis. And mind your wallet: several prices change today.</p><p class="sig">— The Editor</p>
+<div class="mixhead">Today's edition</div>
+<div class="mix"><span class="lab">Cortegaça &amp; Aveiro</span><span class="barwrap"><span class="bar" style="width: 54%"></span><span class="n">7</span></span><span class="lab">Germany · Berlin</span><span class="barwrap"><span class="bar" style="width: 46%"></span><span class="n">6</span></span><span class="lab focus">✦ Portugal</span><span class="barwrap"><span class="bar" style="width: 46%"></span><span class="n">6</span><span class="star">✦</span></span><span class="lab">Machines to Sound</span><span class="barwrap"><span class="bar" style="width: 100%"></span><span class="n">13</span></span><span class="lab">Now Streaming</span><span class="barwrap"><span class="bar" style="width: 23%"></span><span class="n">3</span></span><span class="lab">The World</span><span class="barwrap"><span class="bar" style="width: 38%"></span><span class="n">5</span></span></div>
+<div class="mixcap">✦ today's focus — bar length is the story count</div></aside>
+<article data-rk="9a566c3a4daa" id="art-1" class="lead"><div class="eyebrow">Portugal · Science</div>
+<h1><a href="https://observador.pt/2026/12/31/morreu-antonio-damasio-o-neurocientista-que-revolucionou-o-estudo-das-emocoes/" target="_blank" rel="noopener" class="hl">António Damásio, who gave emotion its place in reason, dies at 82</a></h1>
+<p class="standfirst">The Lisbon-born neurologist, author of <i>Descartes’ Error</i> and one of the most widely known Portuguese scientists in the world, died on the last day of 2026.</p>
+<div class="byline">Observador · RTP</div>
+<figure class="fig"><div class="figtitle">A life in research, 1944–2026</div><div class="figsub">Birth, first book, main prizes and death · hover for the details</div>
+<div class="chartbox"><svg viewBox="0 0 574 180" role="img" aria-label="Timeline: born 1944, Pessoa Prize 1992, Descartes' Error 1994, Asturias 2005, Honda 2010, Grawemeyer 2014, Freud Medal 2017, died 2026 aged 82.">
+<line x1="20" y1="80" x2="554" y2="80" stroke="#1b1917" stroke-width="1.2"/><g class="tl"><title>1944 · born in Lisbon</title><line x1="20.0" y1="80" x2="20.0" y2="62" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="20.0" cy="80" r="4.5"/><text x="14.0" y="58" text-anchor="start" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">1944 · born in Lisbon</text></g>
+<g class="tl"><title>1992 · Pessoa Prize</title><line x1="332.6" y1="80" x2="332.6" y2="62" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="332.6" cy="80" r="4.5"/><text x="338.6" y="58" text-anchor="end" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">1992 · Pessoa Prize</text></g>
+<g class="tl win"><title>1994 · Descartes’ Error</title><line x1="345.6" y1="80" x2="345.6" y2="36" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="345.6" cy="80" r="4.5"/><text x="351.6" y="32" text-anchor="end" fill="#9c2b1e" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">1994 · Descartes’ Error</text></g>
+<g class="tl"><title>2005 · Asturias Prize</title><line x1="417.2" y1="80" x2="417.2" y2="95" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="417.2" cy="80" r="4.5"/><text x="423.2" y="105" text-anchor="end" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">2005 · Asturias Prize</text></g>
+<g class="tl"><title>2010 · Honda Prize</title><line x1="449.8" y1="80" x2="449.8" y2="116" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="449.8" cy="80" r="4.5"/><text x="455.8" y="126" text-anchor="end" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">2010 · Honda Prize</text></g>
+<g class="tl"><title>2014 · Grawemeyer Award</title><line x1="475.9" y1="80" x2="475.9" y2="137" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="475.9" cy="80" r="4.5"/><text x="481.9" y="147" text-anchor="end" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">2014 · Grawemeyer Award</text></g>
+<g class="tl"><title>2017 · Freud Medal</title><line x1="495.4" y1="80" x2="495.4" y2="158" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="495.4" cy="80" r="4.5"/><text x="501.4" y="168" text-anchor="end" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">2017 · Freud Medal</text></g>
+<g class="tl"><title>2026 · dies at 82</title><line x1="554.0" y1="80" x2="554.0" y2="36" stroke="#1b1917" stroke-width="0.6" stroke-dasharray="2 2"/><circle class="pt" cx="554.0" cy="80" r="4.5"/><text x="560.0" y="32" text-anchor="end" fill="#1b1917" font-family="'PT Serif',Georgia,serif" font-size="10" font-weight="700">2026 · dies at 82</text></g>
+</svg></div>
+<figcaption>Source: Observador. The line is drawn to scale in years.</figcaption></figure>
+<div class="leadbody"><p>Damásio trained in medicine in Lisbon, where he also took his doctorate, then went to the United States to work under Norman Geschwind, a founder of modern behavioural neurology, at the Aphasia Research Center in Boston. He taught neurology at the University of Iowa and later moved to the Brain and Creativity Institute at the University of Southern California.</p><p>His best-known book, published in 1994, took on Descartes and “I think, therefore I am”. Reason and emotion, he argued, cannot be pulled apart: people whose brain damage cuts them off from feeling can keep their intelligence and still lose the ability to decide sensibly.</p><div class="pull">“Reason may not be as pure as most of us think it is or wish it were.”<span class="who">António Damásio, <i>Descartes’ Error</i></span></div><p>His showcase was Phineas Gage, the American railway foreman who in 1848 survived an iron bar through the front of his skull, with memory and language intact but his judgement gone. Later books included <i>The Feeling of What Happens</i> and <i>Looking for Spinoza</i>.</p><p>President António José Seguro called the death an irreparable loss, and Prime Minister Luís Montenegro spoke of a genius of science. The Champalimaud Foundation, where Damásio sat on the board of curators from its early years, mourned a “curator and friend”.</p></div>
+</article></div>
+<section class="band"><div class="banner"><h2>Cortegaça, Ovar &amp; the Ria</h2></div><div class="split-a"><div class="col"><article data-rk="d72d37582462" id="art-2" class="feat"><span class="kicker hot">Ovar · Cantar os Reis</span><h3><a href="https://www.airinformacao.pt/2026/12/31/cantar-os-reis-reune-25-troupes-em-ovar-entre-3-e-6-de-janeiro/" target="_blank" rel="noopener" class="hl">Twenty-five troupes will sing the Reis in Ovar from Sunday to Wednesday</a></h3><p>Ovar’s Epiphany singing returns with 12 children’s troupes and 13 adult ones. The children open on Sunday 3 January at the Centro de Arte, in sessions from 10:30 to 11:45 and from 14:00 to 16:00. The adults take over the Igreja Matriz on Tuesday and Wednesday from 21:00, and entry is free while there is room.</p><p>Tuesday brings Cercivar, the associations of Sande, Salgueiral e Cimo de Vila, Valdágua and Ribeira, AFPA, JOC/LOC and the former pupils of the Oliveira Lopes school. On Dia de Reis come Música Nova, the Orfeão, Arada’s Fogueteiros, the Casa do Povo de Válega, the volunteer firefighters and the Ovarense club’s own troupe.</p><p class="src">AIR Informação · Terra Nova</p></article>
+</div><div class="col"><article data-rk="ede5a7669de0" id="art-3" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0"><span class="kicker">Espinho · Coast</span><h4><a href="https://www.ovarnews.pt/lancado-concurso-de-25-milhoes-para-recuperar-esporao-sul-de-paramos-em-espinho/" target="_blank" rel="noopener" class="hl">A €2.5m tender to rebuild the south groyne at Paramos</a></h4><p>The Portuguese Environment Agency has opened a public tender to rehabilitate the southern groyne at Paramos beach in Espinho, up the coast from Esmoriz.</p><p class="src">OvarNews</p></article>
+<article data-rk="fa67e3758d74" id="art-4" class="brief"><span class="kicker">Aveiro · Health</span><h4><a href="https://www.noticiasdeaveiro.pt/154348-2/" target="_blank" rel="noopener" class="hl">Department heads at ULS Aveiro say they may leave</a></h4><p>The incoming replacement for the health unit’s board, announced by the minister, wants to choose the new heads of specialties. Doctors want clinicians to make the selection, to avoid “political” decisions, Jornal de Notícias reports.</p><p class="src">Notícias de Aveiro</p></article>
+<article data-rk="13104b5dd640" id="art-5" class="brief"><span class="kicker">Feira · Christmas</span><h4><a href="https://www.ovarnews.pt/perlim-volta-a-atrair-100-mil-visitantes-a-santa-maria-da-feira/" target="_blank" rel="noopener" class="hl">Perlim passes 100,000 visitors again</a></h4><p>The 18th edition of Santa Maria da Feira’s Christmas theme park once more topped 100,000 visitors.</p><p class="src">OvarNews</p></article>
+<article data-rk="7fbdb357c01f" id="art-6" class="brief"><span class="kicker">Feira · Works</span><h4><a href="https://www.ovarnews.pt/camara-da-feira-fecha-o-ano-com-mais-de-36-milhoes-de-euros-em-tres-obras/" target="_blank" rel="noopener" class="hl">Feira closes the year approving €3.6m for three works</a></h4><p>The câmara’s last decisions of 2026 clear the way for three building contracts worth more than €3.6 million together.</p><p class="src">OvarNews</p></article>
+<article data-rk="58a7230637d2" id="art-7" class="brief"><span class="kicker">Águeda · River</span><h4><a href="https://radioavfm.net/agueda-avanca-com-construcao-de-parque-ambiental-de-sete-hectares-junto-ao-rio/" target="_blank" rel="noopener" class="hl">Águeda tenders a seven-hectare flood park by the river</a></h4><p>The first phase, with a base price of €2.24 million plus VAT and 300 days to build, turns the left bank into woodland and meadow that can take floodwater. About €1.25 million is expected from EU funds.</p><p class="src">Rádio AVfm</p></article>
+<article data-rk="8624b458ff23" id="art-8" class="brief"><span class="kicker">Arouca · Award</span><h4><a href="https://radioavfm.net/passadicos-do-paiva-eleitos-melhor-atracao-de-turismo-de-aventura-do-mundo-pela-nona-vez-consecutiva/" target="_blank" rel="noopener" class="hl">Paiva Walkways win world title for a ninth year running</a></h4><p>The World Travel Awards again named the 8 km boardwalk the world’s leading adventure tourism attraction. It has had about two million visitors since 2015.</p><p class="src">Rádio AVfm</p></article>
+</div></div></section>
+<section class="band"><div class="banner"><h2>Germany · Berlin &amp; Brandenburg</h2></div><div class="split-g"><div class="col"><article data-rk="7d52dfd9d33c" id="art-9" class="feat"><span class="kicker hot">Berlin · New Year’s night</span><h3><a href="https://www.rbb24.de/panorama/beitrag/2026/12/silvester-jahreswechsel-2026-2027-neujahr-ticker-newsblog.html" target="_blank" rel="noopener" class="hl">Thousands party at the Brandenburg Gate; a man dies in the Prignitz</a></h3><p>Police and fire brigade were out in force as Berlin and Brandenburg saw in 2027. A man died in Karstädt after apparently injuring his head while setting off pyrotechnics, and several other people across Brandenburg were hurt by firecrackers.</p><p>In Berlin, police mostly dealt with breaches of explosives and weapons law and seized many illegal fireworks; in Neukölln nine people were brought to safety from a fire apparently started by an explosion. The city cleaners planned about 400 staff and 180 vehicles for New Year’s Day.</p><p class="src">rbb24</p></article>
+</div><div class="col briefs2"><article data-rk="c8a1e803e0cf" id="art-10" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0"><span class="kicker">Brandenburg · Security</span><h4><a href="https://www.rbb24.de/politik/beitrag/2026/12/brandenburg-it-landtag-cyberangriff-dienste-offline.html" target="_blank" rel="noopener" class="hl">State parliament pulls services offline after suspected hack</a></h4><p>The Landtag disconnected applications on its IT provider’s advice, taking down the document database, library and lobby register. Berlin’s parliament may also be affected.</p><p class="src">rbb24</p></article>
+<article data-rk="6aee8ff87b26" id="art-11" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0"><span class="kicker">Berlin · Police</span><h4><a href="https://www.rbb24.de/panorama/beitrag/2026/12/polizei-berlin-ostkreuz-bombendrohung-s-bahn-sperrung.html" target="_blank" rel="noopener" class="hl">Ostkreuz was cleared by a “swatting” call</a></h4><p>The bomb alert that shut the station early on Thursday targeted a live streamer, rbb reports. Nothing dangerous was found and the man is now treated as a witness.</p><p class="src">rbb24</p></article>
+<article data-rk="2be65bb16cf7" id="art-12" class="brief"><span class="kicker">Berlin · Hydrogen</span><h4><a href="https://www.heise.de/news/Wasserstoff-Muellwagen-Teurer-Flop-statt-klimafreundliche-Zukunft-11573799.html" target="_blank" rel="noopener" class="hl">All 14 of Berlin’s hydrogen bin lorries are back at the maker</a></h4><p>Diesels are doing their rounds again, and the Senate is keeping the failure data and costs under wraps. Leipzig’s hydrogen fleet was usable only 43.6% of the time from January to September.</p><p class="src">heise online</p></article>
+<article data-rk="5d69201c65cd" id="art-13" class="brief"><span class="kicker">Germany · Health</span><h4><a href="https://www.tagesschau.de/inland/innenpolitik/bundesregierung-alkohol-praevention-100.html" target="_blank" rel="noopener" class="hl">Government targets risky drinking</a></h4><p>One adult in three drinks enough to risk their health. The coalition plans campaigns and an end to supervised drinking for 14- and 15-year-olds, which the Bundestag still has to vote on.</p><p class="src">tagesschau</p></article>
+<article data-rk="68835973f278" id="art-14" class="brief"><span class="kicker">Berlin · Clubs</span><h4><a href="https://www.rbb24.de/kultur/beitrag/2026/12/clubkultur-clubraeume-berlin-nachtleben-schwuz-renate-watergate.html" target="_blank" rel="noopener" class="hl">What becomes of Berlin’s clubs after the last night?</a></h4><p>rbb looks at the rooms left behind as closures mount: 39% of clubs lost money in 2025 and one in four is considering shutting. At the old Watergate, Paris’s Silencio is running a seven-month pop-up.</p><p class="src">rbb24</p></article>
+</div></div></section>
+<section class="band"><div class="banner"><h2>Portugal &amp; the Coast</h2></div><div class="split-b"><div class="col"><article data-rk="c9a9e05f34a6" id="art-15" class="feat"><span class="kicker hot">Cost of living · 1 January</span><h3><a href="https://www.publico.pt/2026/12/31/economia/noticia/portagens-sobem-95-centimos-lisboa-porto-85-centimos-lisboa-algarve-2199920" target="_blank" rel="noopener" class="hl">What costs more from today: tolls, power, rents, bread</a></h3><p>Brisa’s motorway tolls for cars rise 3.62% on average, which adds 95 cents to the trip from Lisbon to Porto and 85 cents to Lisbon–Algarve. Lisbon–Oeiras and Ermesinde–Valongo stay as they are.</p><p>Regulated electricity goes up 1.9% this month, and rents that follow the official coefficient may rise by up to 2.56%. Bread is also due to cost more, as bakers pass on production, fuel and energy costs.</p><p class="src">Público · RTP · Jornal Económico</p></article>
+</div><div class="col"><article data-rk="62d976a05905" id="art-16" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0"><span class="kicker">Banking · Security</span><h4><a href="https://www.rtp.pt/noticias/pais/bpi-foi-alvo-de-uma-tentativa-de-ataque-informatico_n1788805" target="_blank" rel="noopener" class="hl">BPI blocks business logins after an intrusion attempt</a></h4><p>The bank detected unauthorised attempts to get into BPI Net Empresas and locked clients’ access credentials as a precaution. It says none of the attempts succeeded.</p><p class="src">RTP · Observador</p></article>
+<article data-rk="9c9eb1372f42" id="art-17" class="brief"><span class="kicker">Weather · Weekend</span><h4><a href="https://www.diarioaveiro.pt/2026/12/31/depressao-eric-atravessa-o-pais-no-fim-de-semana/" target="_blank" rel="noopener" class="hl">Storm Eric crosses the country this weekend</a></h4><p>Its cold front passes between tonight and Sunday morning, says the IPMA, with the heaviest rain on Saturday in the Minho and Douro Litoral and sometimes strong wind on the west coast.</p><p class="src">Diário de Aveiro</p></article>
+<article data-rk="333a2d3cc2d5" id="art-18" class="brief"><span class="kicker">Porto · Buses</span><h4><a href="https://observador.pt/2026/12/31/porto-retirada-de-25-autocarros-leva-a-supressoes-na-segunda-feira/" target="_blank" rel="noopener" class="hl">STCP to cut services from Monday until the summer</a></h4><p>With 25 gas buses withdrawn for safety after two fires in November, unions say services will be dropped from 4 January until replacements arrive in June or July.</p><p class="src">Observador</p></article>
+<article data-rk="56a349b4199b" id="art-19" class="brief"><span class="kicker">Porto · Housing</span><h4><a href="https://www.publico.pt/2026/12/31/sociedade/noticia/grupo-tera-bloqueado-centenas-cofres-chaves-al-porto-2199924" target="_blank" rel="noopener" class="hl">Glue on the key boxes: a protest against holiday lets</a></h4><p>A group is said to have disabled hundreds of short-let key safes in Porto by gluing over the code buttons, in protest at unregulated tourist accommodation.</p><p class="src">Público</p></article>
+</div></div>
+<div class="agenda"><div class="agenda-head"><h3>✦ The Diary — What's On</h3><span class="sub">Upcoming around Aveiro &amp; Porto · <a href="../agenda.html">Full agenda</a></span></div><div class="agenda-grid">
+<div data-rk="701d1da260f7" class="ev" data-ev="2027-01-01-concerto-ano-novo"><div class="date"><span class="mo">Jan</span><span class="dy">1</span><span class="wd">Fri</span></div><div class="txt"><h4><a href="https://www.viralagenda.com/pt/events/1892761/concerto-de-ano-novo" target="_blank" rel="noopener" class="hl">Concerto de Ano Novo</a></h4><div class="venue">Teatro Aveirense, Aveiro · 1–2 Jan</div><p class="ctx">The Orquestra das Beiras under Henrique Constância, with soprano Silvia Sequeira and tenor Pedro Rodrigues; listed as sold out.</p></div></div>
+<div data-rk="eb2d5351e675" class="ev" data-ev="2027-01-01-1-banho-ano-dry-land"><div class="date"><span class="mo">Jan</span><span class="dy">1</span><span class="wd">Fri</span></div><div class="txt"><h4><a href="https://www.diarioaveiro.pt/2026/12/30/afis-ovar-desaconselha-ida-ao-mar-no-banho-do-ano/" target="_blank" rel="noopener" class="hl">1.º Banho do Ano — on dry land</a></h4><div class="venue">Alto-Saboga to Praia do Furadouro, Ovar · 09:30</div><p class="ctx">Walk or run to the beach for bolo-rei and port; swimming is discouraged.</p></div></div>
+<div data-rk="938248abe3b2" class="ev" data-ev="2027-01-01-concerto-ano-novo-sinfonica-4500"><div class="date"><span class="mo">Jan</span><span class="dy">1</span><span class="wd">Fri</span></div><div class="txt"><h4><a href="https://www.diarioaveiro.pt/2026/12/31/espinho-recebe-2027-com-concerto-de-bandas-filarmonicas/" target="_blank" rel="noopener" class="hl">Concerto de Ano Novo — Sinfónica 4500</a></h4><div class="venue">Praça Dr. José Oliveira Salvador, Espinho · 16:00</div><p class="ctx">Musicians from four Espinho bands play a free-standing New Year concert under conductor Nuno Cachetas.</p></div></div>
+<div data-rk="b8b8d268dfa1" class="ev" data-ev="2027-01-02-criar-lua-janeiro"><div class="date"><span class="mo">Jan</span><span class="dy">2</span><span class="wd">Sat</span></div><div class="txt"><h4><a href="https://www.viralagenda.com/pt/events/1877828/criar-com-a-lua-janeiro" target="_blank" rel="noopener" class="hl">Criar com a lua - janeiro</a></h4><div class="venue">Ovar · 15:00</div><p class="ctx">The first of the year's monthly moon-themed creative sessions, listed under holistic practices.</p></div></div>
+<div data-rk="40e24ed3b372" class="ev" data-ev="2027-01-02-concerto-ano-novo-3"><div class="date"><span class="mo">Jan</span><span class="dy">2</span><span class="wd">Sat</span></div><div class="txt"><h4><a href="https://www.viralagenda.com/pt/events/1887311/concerto-ano-novo" target="_blank" rel="noopener" class="hl">Concerto Ano Novo</a></h4><div class="venue">Porto · Casa da Música · 18:00</div><p class="ctx">The Porto Symphony plays Johann Strauss II, Offenbach and Delibes under Slovenian conductor Mojca Lavrenčič, winner of La Maestra 2026.</p></div></div>
+<div data-rk="c7ccfdc04a76" class="ev" data-ev="2027-01-03-cantar-reis-children-s-troupes"><div class="date"><span class="mo">Jan</span><span class="dy">3</span><span class="wd">Sun</span></div><div class="txt"><h4><a href="https://avozdeesmoriz.pt/troupesinfantiscao3janeiro/" target="_blank" rel="noopener" class="hl">Cantar os Reis: children's troupes</a></h4><div class="venue">Centro de Arte de Ovar · 10:30</div><p class="ctx">School and youth troupes of the concelho sing Ovar's Epiphany songs, in three sessions.</p></div></div>
+<div data-rk="6528bff96cb9" class="ev" data-ev="2027-01-03-cantar-reis-valega"><div class="date"><span class="mo">Jan</span><span class="dy">3</span><span class="wd">Sun</span></div><div class="txt"><h4><a href="https://avozdeesmoriz.pt/valegacantarreis/" target="_blank" rel="noopener" class="hl">Cantar os Reis in Válega</a></h4><div class="venue">Igreja Matriz de Válega · 15:00</div><p class="ctx">Six troupes, two of them children's, sing the traditional Reis in the parish church.</p></div></div>
+<div data-rk="7d7c19d64d9d" class="ev" data-ev="2027-01-04-cantar-reis-sao-joao"><div class="date"><span class="mo">Jan</span><span class="dy">4</span><span class="wd">Mon</span></div><div class="txt"><h4><a href="https://avozdeesmoriz.pt/sjoaoovarreis4janeiro/" target="_blank" rel="noopener" class="hl">Cantar dos Reis de São João</a></h4><div class="venue">Junta de São João de Ovar · 21:00</div><p class="ctx">Several troupes sing the traditional Reis in the junta's auditorium.</p></div></div>
+<div data-rk="3bf3cd50a57b" class="ev" data-ev="2027-01-05-cantar-reis-adult-troupes"><div class="date"><span class="mo">Jan</span><span class="dy">5</span><span class="wd">Tue</span></div><div class="txt"><h4><a href="https://www.noticiasdeaveiro.pt/cantar-os-reis-em-ovar/" target="_blank" rel="noopener" class="hl">Cantar os Reis: the adult troupes</a></h4><div class="venue">Igreja Matriz de Ovar · 5–6 Jan</div><p class="ctx">The adult troupes sing Ovar's Epiphany songs in the parish church, on both days.</p></div></div>
+<div data-rk="279ef7cb639e" class="ev" data-ev="2027-01-07-festa-sao-goncalinho"><div class="date"><span class="mo">Jan</span><span class="dy">7</span><span class="wd">Thu</span></div><div class="txt"><h4><a href="https://www.diarioaveiro.pt/2026/12/09/sao-goncalinho-anuncia-cartaz-de-cinco-dias-para-as-festas-de-2027/" target="_blank" rel="noopener" class="hl">Festa de São Gonçalinho</a></h4><div class="venue">Aveiro · 7–11 Jan</div><p class="ctx">Beira-Mar's festa marks a hundred unbroken years, with Marisa Liz, Os Quatro e Meia and Manel Cruz among the acts.</p></div></div>
+<div data-rk="29c8b69ad297" class="ev" data-ev="2027-01-09-8-sonneurs-pipers-for-philip"><div class="date"><span class="mo">Jan</span><span class="dy">9</span><span class="wd">Sat</span></div><div class="txt"><h4><a href="https://www.serralves.pt/atividades-serralves/0901-8-sonneurs-pipers-for-philip-glass-erwan-keravec/" target="_blank" rel="noopener" class="hl">8 Sonneurs (Pipers) For Philip Glass - Erwan Keravec</a></h4><div class="venue">Porto · Serralves · 18:30</div><p class="ctx">Erwan Keravec's pipers take on Philip Glass, in Serralves' programme for the composer's 90th.</p></div></div>
+<div data-rk="fd57ad82ab4c" class="ev" data-ev="2027-01-23-club-makumba"><div class="date"><span class="mo">Jan</span><span class="dy">23</span><span class="wd">Sat</span></div><div class="txt"><h4><a href="https://www.viralagenda.com/pt/events/1900647/club-makumba" target="_blank" rel="noopener" class="hl">Club Makumba</a></h4><div class="venue">Cineteatro António Lamoso, Santa Maria da Feira · 21:30</div><p class="ctx">Tó Trips's quartet brings the rhythms of Sulitânia Beat to Feira in the year they say goodbye.</p></div></div>
+</div></div></section>
+<section class="band"><div class="banner"><h2>Machines, Screen, Art &amp; Sound</h2></div><div class="quad"><div class="col"><div class="colhead">Technology</div><article data-rk="bad2a4214e0c" id="art-20" class="feat"><span class="kicker hot">Security · Cryptography</span><h3><a href="https://www.heise.de/news/Post-Quanten-Migration-US-Behoerden-legen-Reihenfolge-und-Fristen-fest-11573969.html" target="_blank" rel="noopener" class="hl">P-256 and Ed25519 get an end date: the close of 2027</a></h3><p>NIST has deprecated both curves: after 31 December 2027 they are barred from new signatures and key exchange, eight years ahead of its earlier 2035 date.</p><p>The NSA and other US agencies tie the urgency to mathematical findings by AI labs, which they still have not disclosed. RSA is not on their priority list; NIST recommends ML-KEM-768 for key exchange.</p><p class="src">heise online</p></article>
+<article data-rk="2fa0253a4e79" id="art-21" class="brief"><span class="kicker">AI · Open weights</span><h4><a href="https://river.ai/river-1-base" target="_blank" rel="noopener" class="hl">A four-person team ships a 2.66-trillion-parameter model</a></h4><p>River-1-Base uses 52.8B parameters per token and has a 1M-token context. Its makers put the training run at about $7.5M and claim it beats far costlier models; that is their own testing.</p><p class="src">River AI</p></article>
+<article data-rk="511e20fb64a9" id="art-22" class="brief"><span class="kicker">40C3 · Drone war</span><h4><a href="https://www.heise.de/news/40C3-Warum-Helfer-im-Drohnenkrieg-selbst-zur-Zielscheibe-werden-koennen-11569464.html" target="_blank" rel="noopener" class="hl">Aid crews in Ukraine go back to map and compass</a></h4><p>At the Chaos Communication Congress, the group CADUS described jammed GPS, unjammable fibre-optic drones with cables up to 50 km long, and ambulances that have become targets.</p><p class="src">heise online</p></article>
+</div><div class="col"><div class="colhead">Screen</div><article data-rk="e681f44ac956" id="art-23" class="feat"><span class="kicker hot">Film · Obituary</span><h3><a href="https://www.indiewire.com/news/obituary/caroline-thompson-dead-tim-burton-screenwriter-1235240309/" target="_blank" rel="noopener" class="hl">Caroline Thompson, who wrote Edward Scissorhands, dies at 70</a></h3><p class="meta">Edward Scissorhands (1990) · Fantasy · IMDb 7.8 · RT 93%</p><p>The screenwriter of <i>The Nightmare Before Christmas</i> (1993) and <i>Corpse Bride</i> (2005) had ALS, which she made public in July.</p><p>She also wrote <i>The Addams Family</i> (1991) and Agnieszka Holland’s <i>The Secret Garden</i> (1993), and directed <i>Black Beauty</i> (1994).</p><p class="src">IndieWire</p></article>
+<article data-rk="dfcbd4fe95c3" id="art-24" class="brief"><span class="kicker">Industry · Study</span><h4><a href="https://www.indiewire.com/news/general-news/nia-da-costa-only-woman-color-three-top-movies-1235240087/" target="_blank" rel="noopener" class="hl">Women directed 11% of 2026’s top 100 films</a></h4><p>USC Annenberg’s twentieth yearly count is up from 8.1% in 2025. Nia DaCosta, with <i>28 Years Later: The Bone Temple</i> (2026), is the only woman of colour with three top-100 films since 2007.</p><p class="src">IndieWire</p></article>
+<article data-rk="d492b422c3ed" id="art-25" class="brief"><span class="kicker">Cinemas · Los Angeles</span><h4><a href="https://www.indiewire.com/news/breaking-news/a24-buys-los-feliz-3-theatre-east-los-angeles-1235240289/" target="_blank" rel="noopener" class="hl">A24 buys the Los Feliz 3</a></h4><p>The studio now owns the neighbourhood cinema that has hosted American Cinematheque programmes; it stays open into autumn 2027.</p><p class="src">IndieWire</p></article>
+</div><div class="col"><div class="colhead">Arts</div><article data-rk="ab0db6312737" id="art-26" class="feat"><span class="kicker hot">Art · Public Domain Day</span><h3><a href="https://hyperallergic.com/happy-public-domain-day-from-dali-and-babar-the-elephant/" target="_blank" rel="noopener" class="hl">Dalí’s melting clocks are free to remix, in the US</a></h3><p>Works published in 1931 leave American copyright today, among them <i>The Persistence of Memory</i>, Frida Kahlo’s <i>Frieda and Diego Rivera</i>, Tod Browning’s <i>Dracula</i> and Rio’s Christ the Redeemer statue.</p><p>Do not assume the same in Portugal or Germany: in Europe and the UK the Dalí stays protected until 2060.</p><p class="src">Hyperallergic</p></article>
+<article data-rk="4940845a0b36" id="art-27" class="brief"><span class="kicker">Japan · Heritage</span><h4><a href="https://www.artnews.com/art-news/news/dog-park-archaeological-site-japan-1234812412/" target="_blank" rel="noopener" class="hl">A dog park built over a Palaeolithic site</a></h4><p>The new park near Hiroshima may have damaged the Kanmuri ruins, where stone tools are dated to about 42,300 years ago. The company has apologised and the city plans spot digs around it.</p><p class="src">ARTnews</p></article>
+<article data-rk="fdfd687aa72a" id="art-28" class="brief"><span class="kicker">Market · Forgery</span><h4><a href="https://www.artnews.com/art-news/news/warhol-forgery-scam-dane-fine-art-lawsuit-leslie-roberts-1234812423/" target="_blank" rel="noopener" class="hl">Gallery in Warhol fakes case says it was duped too</a></h4><p>Dane Fine Art has sued, blaming a Miami dealer now sentenced to 46 months. The buyers, out $6.7 million, say the gallery knew.</p><p class="src">ARTnews</p></article>
+</div><div class="col"><div class="colhead">Sound</div><article data-rk="ae40da729ce9" id="art-29" class="feat"><span class="kicker hot">Album · Surprise release</span><h3><a href="https://pitchfork.com/story/groupers-liz-harris-surprise-releases-new-album-engine/" target="_blank" rel="noopener" class="hl">Grouper’s Liz Harris builds an album out of drag-race engines</a></h3><p class="meta">Ambient / field recordings · 31 Dec · 4 tracks · 32 min · <a class="sp" href="https://open.spotify.com/album/2UWlRcF5kuEQCUkMSgNFHa" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></p><p><a href="https://open.spotify.com/album/2UWlRcF5kuEQCUkMSgNFHa" target="_blank" rel="noopener"><img class="featcov" src="https://i.scdn.co/image/ab67616d00001e02200c39338214b0afedac3b0e" alt="" width="96" height="96" loading="lazy" /></a><i>Engine</i>, released under her Nivhek name, layers strings, synths and electronics over her own recordings from Portland’s raceway and train yards. It began as an eight-channel installation with Takashi Makino’s film.</p><p class="src">Pitchfork</p></article>
+<article data-rk="f12d8121f86a" id="art-30" class="brief"><span class="kicker">Pop · Announcement</span><h4><a href="https://pitchfork.com/story/lana-del-rey-announces-new-albums-stove-and-youve-got-a-friend/" target="_blank" rel="noopener" class="hl">Lana Del Rey dates two albums for 16 April</a></h4><p>The long-delayed <i>Stove</i>, with 16 tracks, arrives with an 11-song companion, <i>You’ve Got a Friend</i>. Preorders open on 14 January.</p><p class="src">Pitchfork</p></article>
+<article data-rk="0fa0e3d919b9" id="art-31" class="brief"><span class="kicker">Portugal · Choirs</span><h4><a href="https://www.publico.pt/2026/12/31/culturaipsilon/reportagem/coro-gente-comum-canta-lopesgraca-ha-oito-decadas-2199614" target="_blank" rel="noopener" class="hl">Eighty years of ordinary voices singing Lopes-Graça</a></h4><p>The Coro Lopes-Graça of the Academia de Amadores de Música has performed its founder’s work for eight decades, and stands out at a time when choral singing is winning new recruits.</p><p class="src">Público</p></article>
+</div></div>
+<div class="shelf"><div class="col" data-sec="Screen"><div class="minilist"><h5>In Cinemas &amp; Festivals</h5><ul><li data-rk="0c2d305e30b1"><span class="name">Dune: Part Three (2026)</span> · <span class="g">Science fiction</span> · Cineteatro Anadia, 8–9 Jan · IMDb 7.7 · RT 77%</li><li data-rk="613deea2c0cb"><span class="name">The Lady Vanishes (1938)</span> · <span class="g">Mystery thriller</span> · Batalha, Porto, 3 Jan · IMDb 7.7</li><li data-rk="9c53a2c3216b"><span class="name">Tabu (2012)</span> · <span class="g">Drama</span> · Miguel Gomes retrospective, Serralves, 10 Jan · IMDb 7.3 · RT 87%</li></ul></div></div><div class="col" data-sec="Arts"><div class="minilist"><h5>Now Open</h5><ul><li data-rk="99c00304b34a"><span class="name">Lee Ufan — Fragments of the Infinite</span> · <span class="g">Exhibition</span> · Serralves, Porto · until 31 Mar</li><li data-rk="1dcfee0182f2"><span class="name">Anri Sala — Fallen Vision</span> · <span class="g">Video installation</span> · Serralves, Porto · until 2 May</li><li data-rk="9ab201370a86"><span class="name">Laura Palma — Where the Flowers Bloom</span> · <span class="g">Photography</span> · Serralves, Porto · until 16 May</li><li data-rk="b5f088a30441"><span class="name">Hélder Bandarra</span> · <span class="g">Exhibition</span> · Universidade de Aveiro · 5 Jan to 25 Feb</li></ul></div></div><div class="col" data-sec="Sound"><article data-rk="fd57ad82ab4c" id="art-32" class="brief radar"><span class="kicker">Under the Radar</span><h4><a href="https://www.viralagenda.com/pt/events/1900647/club-makumba" target="_blank" rel="noopener" class="hl">Club Makumba</a></h4><p class="meta">Instrumental / Afro-Mediterranean jazz-rock · Portugal · ~110 Deezer fans · <a class="sp" href="https://open.spotify.com/artist/0JEcPoUdVr4MDQr7AdMzcJ" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></p><p><a href="https://open.spotify.com/artist/0JEcPoUdVr4MDQr7AdMzcJ" target="_blank" rel="noopener"><img class="featcov" src="https://i.scdn.co/image/ab67616100005174367b251e2d71e139c7cfb345" alt="" width="64" height="64" loading="lazy" /></a>Tó Trips, João Doce, Gonçalo Prazeres and Gonçalo Leonardo make restless, danceable music that crosses cultures. The band ends in 2027 with a farewell tour; they play Santa Maria da Feira’s Cineteatro António Lamoso on 23 January at 21:30.</p><p class="smallcaps-link"><a href="https://open.spotify.com/playlist/3GU6Bj6elMlagqlW7Xv59K" target="_blank" rel="noopener">Every pick so far ↗&#xFE0E;</a></p></article></div><div class="col" data-sec="Sound"><div class="minilist"><h5>From the Shelf · Jazz &amp; Ambient</h5><ul>
+<li data-rk="c5b06ae0dd74"><a href="https://open.spotify.com/album/2Dky1fEIKf5zyUVI6ISRlx" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e02f20e0c445b6d0e550d11eb35" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Josh Johnson — Animative</span> · <span class="g">Jazz</span> · in the paper on 30 Nov · <a class="sp" href="https://open.spotify.com/album/2Dky1fEIKf5zyUVI6ISRlx" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+<li data-rk="42a1af68de64"><a href="https://open.spotify.com/album/47IcSTun2UklNheoteyuHc" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e021daa3283da5b00e08405bda1" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Bang on a Can All-Stars — Sakamoto: 1996</span> · <span class="g">Contemporary classical</span> · in the paper on 27 Nov · <a class="sp" href="https://open.spotify.com/album/47IcSTun2UklNheoteyuHc" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+<li data-rk="f1f74d2d16b4"><a href="https://open.spotify.com/album/2ZiQFtoIUqw6636GF02NSk" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e02d75534ff0ba004cc8c4e1436" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Kogumaza — You Found Yourself Where You Found Yourself</span> · <span class="g">Drone / post-rock</span> · in the paper on 26 Nov · <a class="sp" href="https://open.spotify.com/album/2ZiQFtoIUqw6636GF02NSk" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+<li data-rk="40ea31dde2d3"><a href="https://open.spotify.com/album/2RjS6PSex8ZKmCnWHr9bTh" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e0250883e12ee4cafcaa63bd2a1" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Atlas Sound — Thanatos</span> · <span class="g">Ambient pop</span> · in the paper on 26 Nov · <a class="sp" href="https://open.spotify.com/album/2RjS6PSex8ZKmCnWHr9bTh" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+<li data-rk="bfd9c584ee0b"><a href="https://open.spotify.com/album/2sKYcYNAP9IlVhnQrjbfHD" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e024b6b471f6d95bf35a1230aef" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Richard Skelton &amp; Lawrence English — NOON</span> · <span class="g">Ambient</span> · in the paper on 22 Nov · <a class="sp" href="https://open.spotify.com/album/2sKYcYNAP9IlVhnQrjbfHD" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+<li data-rk="bf4ab30670ac"><a href="https://open.spotify.com/album/0MAxYyYgAok6DjSjfbhv6N" target="_blank" rel="noopener"><img class="cov" src="https://i.scdn.co/image/ab67616d00001e0262ce947a89cb455fb256cd4f" alt="" width="44" height="44" loading="lazy" /></a><span class="name">Anna Butterss, John Raymond &amp; Ben Lumsdaine — Beginningless</span> · <span class="g">Jazz</span> · in the paper on 18 Nov · <a class="sp" href="https://open.spotify.com/album/0MAxYyYgAok6DjSjfbhv6N" target="_blank" rel="noopener">Spotify ↗&#xFE0E;</a></li>
+</ul></div>
+<p class="smallcaps-link"><a href="https://open.spotify.com/playlist/2ZraKr6wDKnPHGmxBYg9eA" target="_blank" rel="noopener">Today's playlist on Spotify ↗&#xFE0E;</a></p></div></div></section>
+<section class="band"><div class="banner"><h2>Now Streaming</h2></div><div class="split-s"><div class="col"><article data-rk="2cbe68405055" id="art-33" class="feat"><span class="kicker hot">Netflix · New today</span><h3><a href="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-this-week-december-8-to-january-3-2027/" target="_blank" rel="noopener" class="hl">Mark Rober plays principal in a competition for young inventors</a></h3><p class="meta">Science competition series · 9 episodes · Netflix, 1 Jan</p><p><i>SCHOOLED! (2027)</i> is the former NASA engineer and YouTuber’s first original competition series for Netflix. Teams of young inventors face science and engineering challenges, with college money and a CrunchLabs apprenticeship at stake.</p><p>Four episodes land on New Year’s Day and the final five on 8 January. The listing is Netflix’s US one.</p><p class="src">What's on Netflix</p></article>
+</div><div class="col"><article data-rk="858019a5167a" id="art-34" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0"><span class="kicker">Netflix · Catalogue</span><h4><a href="https://www.whats-on-netflix.com/what-to-watch/8-best-new-movies-on-netflix-in-january-2027/" target="_blank" rel="noopener" class="hl">Schindler’s List and Seven arrive for New Year’s Day</a></h4><p class="meta">Historical drama, crime thriller · 3h 15m and 2h 7m · Netflix US · IMDb 9.0 / 8.6 · RT 98% / 84%</p><p>Two old films, not new ones: Spielberg’s <i>Schindler’s List (1993)</i> and Fincher’s <i>Seven (1995)</i> join the US catalogue today. Licensed titles differ in Portugal and Germany.</p><p class="src">What's on Netflix</p></article>
+<article data-rk="09f6b4f24396" id="art-35" class="brief"><span class="kicker">Netflix · Coming</span><h4><a href="https://www.whats-on-netflix.com/what-to-watch/8-best-new-movies-on-netflix-in-january-2027/" target="_blank" rel="noopener" class="hl">Denzel Washington recruits Robert Pattinson for a bank job</a></h4><p class="meta">Heist thriller · 1h 45m · Netflix, 15 Jan</p><p><i>The Take (2027)</i>, from <i>City of God</i> director Fernando Meirelles, has Pattinson’s ex-soldier robbing the bank where his girlfriend works. It also plays in some cinemas.</p><p class="src">What's on Netflix</p></article>
+</div></div>
+<div class="streamlist"><h5>New This Week</h5><ul><li data-rk="7fff51d3c473"><span class="name">Hasan vs. Ronny (2026)</span> · <span class="g">Stand-up comedy</span> · Netflix US, week of 28 Dec</li><li data-rk="f43a440be9c5"><span class="name">High Korea: Under the Influence, S1 (2026)</span> · <span class="g">Documentary series</span> · Netflix US, week of 28 Dec · 7 parts</li><li data-rk="2b4809b5377d"><span class="name">Dolphins: My Close Encounters (2026)</span> · <span class="g">Nature documentary</span> · Netflix US, week of 28 Dec</li><li data-rk="186179c51eec"><span class="name">Always Yours, Never Mine (2026)</span> · <span class="g">Romance</span> · Netflix US, week of 28 Dec</li><li data-rk="5272b978fa34"><span class="name">Foxcatcher (2014)</span> · <span class="g">True-crime drama</span> · Netflix · catalogue, US · IMDb 7.0 · RT 88%</li></ul></div></section>
+<section class="band"><div class="banner"><h2>The World</h2></div><div class="split-w"><div class="col"><article data-rk="13447360c6c0" id="art-36" class="feat"><span class="kicker hot">Trade · North America</span><h3><a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o" target="_blank" rel="noopener" class="hl">Trump lifts tariffs on Canadian cars to 35%</a></h3><p>A proclamation signed on Thursday raises the levy on Canadian passenger vehicles and core parts from 25%, effective in a week. Prime Minister Mark Carney called it “entirely unjustified” and has threatened countermeasures.</p><p>Trump said the two would “probably make a deal”. The North American car industry, the world’s second largest after China’s, is deeply intertwined.</p><p class="src">BBC · tagesschau</p></article>
+</div><div class="col"><article data-rk="482cbacfd7f1" id="art-37" class="brief" style="border-top: 0; padding-top: 0; margin-top: 0"><span class="kicker">Cuba · Aftermath</span><h4><a href="https://www.bbc.co.uk/news/articles/c6d99l5721g3o" target="_blank" rel="noopener" class="hl">US intelligence casts doubt on the case for the strike</a></h4><p>A CIA assessment found Cuban drones could not reach the US mainland, officials told CBS. Separately, dissident Manuel Cuesta Morúa has been moved from a cell to house arrest.</p><p class="src">BBC · Reuters</p></article>
+<article data-rk="b2be78380d75" id="art-38" class="brief"><span class="kicker">Iran · Oil</span><h4><a href="https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko" target="_blank" rel="noopener" class="hl">Oil jumps 6% as Washington weighs new strikes on Iran</a></h4><p>Tehran says its forces are “locked and loaded” after reports that Trump discussed resuming major combat operations. Brent reached $89.46.</p><p class="src">BBC</p></article>
+<article data-rk="489391b95f80" id="art-39" class="brief"><span class="kicker">Ukraine · Truce</span><h4><a href="https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo" target="_blank" rel="noopener" class="hl">Hundreds more prisoners swapped as the truce mostly holds</a></h4><p>Both sides allege breaches of the 48-hour pause, due to end this evening. A drone in Kharkiv killed a 16-year-old.</p><p class="src">BBC</p></article>
+<article data-rk="ca843508a88d" id="art-40" class="brief"><span class="kicker">Kashmir · Disaster</span><h4><a href="https://www.bbc.co.uk/news/articles/cw0778394981o" target="_blank" rel="noopener" class="hl">Avalanche kills at least 60 in a Kashmir village</a></h4><p>A minister puts the toll at 65 in the Gurez valley. Snow is keeping helicopters away, and police are trying to reach the village on foot.</p><p class="src">BBC</p></article>
+</div></div></section>
+<div class="colophon">The Cortegaça Chronicle · printed for one reader · Cortegaça, Ovar<br />Friday, 1 January 2027 · No. 102</div>
+<div class="archive"><a href="../">Front page</a> · <a href="../archive.html">All editions</a> · <a href="../agenda.html">Agenda</a> · <a href="../music.html">Music</a> · <a href="../festas.html">Festas</a></div>
+</div>
+</body>
+</html>
