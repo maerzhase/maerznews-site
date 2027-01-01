@@ -388,29 +388,38 @@
   .band {
     margin-top: 30px;
   }
+  /* The double rule runs the full width behind the title, and the title's paper-coloured box masks
+     it. An inline box is only as wide as its line, so a title on two lines keeps the rule too.
+     The box is deeper below: line one must cover the rule, line two must not cover line one's cedilla. */
   .banner {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    position: relative;
+    padding-inline: 20px;
     margin-bottom: 16px;
+    font-family: "Old Standard TT", Georgia, serif;
+    font-size: clamp(0.78rem, 2.1vw, 0.95rem);
+    text-align: center;
+    text-wrap: balance;
   }
-  .banner::before,
-  .banner::after {
+  .banner::before {
     content: "";
-    flex: 1;
-    height: 0;
+    position: absolute;
+    inset-inline: 0;
+    top: calc(50% - 2px);
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--ink);
     padding-top: 2px;
   }
   .banner h2 {
-    font-family: "Old Standard TT", Georgia, serif;
-    font-size: clamp(0.78rem, 2.1vw, 0.95rem);
+    display: inline;
+    position: relative;
+    padding: 4px 14px 8px;
+    background: var(--paper);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    font-size: inherit;
     font-weight: 400;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    white-space: nowrap;
-    text-align: center;
   }
   .feat h3 {
     font-family: "Playfair Display", Georgia, serif;
@@ -810,9 +819,6 @@
     .feat p {
       text-align: left;
       hyphens: none;
-    }
-    .banner h2 {
-      white-space: normal;
     }
   }
   @media (prefers-reduced-motion: reduce) {
