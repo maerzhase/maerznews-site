@@ -8,18 +8,18 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<meta name="description" content="What&#x27;s on around Ovar, Aveiro and Porto, day by day: 121 events ahead." />
+<meta name="description" content="What&#x27;s on around Ovar, Aveiro and Porto, day by day: 118 events ahead." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="The Cortegaça Chronicle" />
 <meta property="og:title" content="The Agenda · The Cortegaça Chronicle" />
-<meta property="og:description" content="What&#x27;s on around Ovar, Aveiro and Porto, day by day: 121 events ahead." />
+<meta property="og:description" content="What&#x27;s on around Ovar, Aveiro and Porto, day by day: 118 events ahead." />
 <meta property="og:url" content="https://daily.m3000.io/agenda.html" />
 <meta property="og:image" content="https://daily.m3000.io/og/default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9bcffaa37f744999a4324ed20d590fbb"}'></script>
-<script defer src="reactions.js" data-api="https://daily-reaction.m3000.io" data-edition="2027-01-01"></script>
+<script defer src="reactions.js" data-api="https://daily-reaction.m3000.io" data-edition="2027-01-02"></script>
 <!-- og:end -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,18 +50,18 @@
     a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     [hidden] { display: none !important; }
 
-    .pick { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); }
-    .pick button { flex: 1 1 auto; font: .72rem/1.3 "Old Standard TT", Georgia, serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: none; border: 0; border-right: 1px solid var(--rule-2); border-radius: 0; padding: 0 .7rem; min-height: 44px; cursor: pointer; }
-    .pick button:last-child { border-right: 0; }
-    .pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-    .pick .n { opacity: .7; }
-    input { box-sizing: border-box; width: 100%; font: inherit; padding: .55rem .7rem; border: 1px solid var(--ink); border-top: 0; border-radius: 0; background: #fbf8ef; color: inherit; }
+    /* the places as a line of type, the one shown underlined; the search on a ruled line under it */
+    .pick { display: flex; justify-content: center; gap: 0 1.5rem; flex-wrap: wrap; }
+    .pick button { font: italic 1.08rem/1.3 "Playfair Display", Georgia, serif; color: var(--ink-3); background: none; border: 0; border-radius: 0; padding: 0 .3rem; min-height: 44px; cursor: pointer; text-underline-offset: 6px; }
+    .pick button:hover { color: var(--ink); }
+    .pick button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+    input { display: block; box-sizing: border-box; width: 100%; max-width: 21rem; margin: .2rem auto 0; font: inherit; text-align: center; padding: .45rem 0; border: 0; border-bottom: 1px solid var(--rule-2); border-radius: 0; background: none; color: inherit; appearance: none; -webkit-appearance: none; }
+    input::placeholder { color: var(--ink-3); font-style: italic; opacity: 1; }
 
-    /* a timetable: the day on a solid bar, then hour | event */
-    section { margin-top: 1.7rem; }
-    section h2 { background: var(--ink); color: var(--paper); font: 700 1.05rem/1.3 "Playfair Display", Georgia, serif; padding: .3rem .7rem .4rem; position: sticky; top: 0; z-index: 1; }
-    section h2 small { font: .68rem "Old Standard TT", Georgia, serif; letter-spacing: .14em; text-transform: uppercase; margin-left: .5rem; }
-    .long h2 { background: none; color: var(--ink); border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); padding-left: 0; position: static; }
+    /* a timetable: the day under a double rule, as the Diary stands in an edition, then hour | event */
+    section { margin-top: 1.9rem; }
+    section h2 { border-top: 3px double var(--ink); font: 700 1.3rem/1.25 "Playfair Display", Georgia, serif; letter-spacing: -.01em; padding: .55rem 0 .15rem; }
+    section h2 small { font: italic .9rem "PT Serif", serif; letter-spacing: 0; color: var(--accent); margin-left: .55rem; }
     .it { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); padding: .6rem 0 .65rem; border-bottom: 1px dotted var(--rule-2); }
     .at { font: 1rem/1.35 "Old Standard TT", Georgia, serif; font-variant-numeric: tabular-nums; color: var(--ink-2); }
     .at.day-long { font-size: .72rem; line-height: 1.8; letter-spacing: .06em; color: var(--ink-3); }
@@ -78,43 +78,28 @@
 </head>
 <body>
   <header class="mast">
-    <div class="ear"><span class="ear-facts">121 events</span><span class="ear-sep"> · </span><span class="ear-nav"><a href="./">Front page</a> · <a href="archive.html">All editions</a> · <span aria-current="page">Agenda</span> · <a href="music.html">Music</a> · <a href="festas.html">Festas</a></span></div>
+    <div class="ear"><span class="ear-facts">118 events</span><span class="ear-sep"> · </span><span class="ear-nav"><a href="./">Front page</a> · <a href="archive.html">All editions</a> · <span aria-current="page">Agenda</span> · <a href="music.html">Music</a> · <a href="festas.html">Festas</a></span></div>
     <h1 class="nameplate"><a href="./"><span class="the">The</span>Cortegaça Chronicle</a></h1>
     <h2 class="pagetitle">The Agenda</h2>
     <p class="pagesub">What's on, day by day</p>
   </header>
   <main>
     <div class="pick" role="group" aria-label="Show events in">
-      <button type="button" value="" aria-pressed="true">All <span class="n">121</span></button>
-      <button type="button" value="ovar" aria-pressed="false">Ovar &amp; parishes <span class="n">11</span></button>
-      <button type="button" value="aveiro" aria-pressed="false">Aveiro district <span class="n">50</span></button>
-      <button type="button" value="porto" aria-pressed="false">Porto <span class="n">60</span></button>
+      <button type="button" value="" aria-pressed="true">All</button>
+      <button type="button" value="ovar" aria-pressed="false">Ovar</button>
+      <button type="button" value="aveiro" aria-pressed="false">Aveiro</button>
+      <button type="button" value="porto" aria-pressed="false">Porto</button>
     </div>
     <input id="q" type="search" placeholder="Find an event, a place, a day…" aria-label="Find an event" autocomplete="off" spellcheck="false" />
-    <section class="day">
+    <section>
       <h2>On now</h2>
       <ul>
-      <li class="it" data-area="porto" data-rk="879b00fa20ae"><span class="at day-long">to 1 Jan</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1900062/intercontinental-porto-celebra-a-chegada-de-2027-com-reveillon-e-almoco-de-ano-novo" target="_blank" rel="noopener">InterContinental Porto celebra a chegada de 2027 com Réveillon e Almoço de Ano Novo</a></span></h3><p class=where>Hotel InterContinental Porto</p></div></li>
-      <li class="it" data-area="aveiro" data-rk="231407d7b368"><span class="at day-long">to 1 Jan</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1902186/passagem-de-ano-2026-2027" target="_blank" rel="noopener">Passagem de Ano 2026 » 2027</a></span></h3><p class=where>Espinho</p></div></li>
-      <li class="it" data-area="porto" data-rk="53060f46946b"><span class="at day-long">to 1 Jan</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1889999/reveillon-golden-circus-the-lince-santa-clara" target="_blank" rel="noopener">Reveillon Golden Circus | The Lince Santa Clara</a></span></h3><p class=where>The Lince Santa Clara Historic Hotel, Vila do Conde</p></div></li>
       <li class="it" data-area="aveiro" data-rk="f4faa16bc4e9"><span class="at day-long">to 3 Jan</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1893572/o-gato-do-chapeu-vp" target="_blank" rel="noopener">O Gato do Chapéu (VP)</a></span></h3><p class=where>Centro Multimeios de Espinho</p></div></li>
       <li class="it" data-area="porto" data-rk="ed73e7cc44d4"><span class="at day-long">to 6 Jan</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898422/os-favoritos-dos-cinefilos" target="_blank" rel="noopener">Os favoritos dos cinéfilos</a></span></h3><p class=where>Teatro do Campo Alegre, Porto</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-01">
-      <h2>Friday 1 January<small>Today</small></h2>
-      <ul>
-      <li class="it" data-area="porto" data-rk="ce6f5069157c"><span class="at">00:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1905650/new-year-s-eve" target="_blank" rel="noopener">New Year&#x27;s Eve</a></span></h3><p class=where>Era uma vez em Paris, Porto</p></div></li>
-      <li class="it" data-area="ovar" data-rk="eb2d5351e675"><span class="at">09:30</span><div class="txt"><h3><span class="nm"><a href="https://www.diarioaveiro.pt/2026/12/30/afis-ovar-desaconselha-ida-ao-mar-no-banho-do-ano/" target="_blank" rel="noopener">1.º Banho do Ano — on dry land</a></span></h3><p class=where>Alto-Saboga to Praia do Furadouro, Ovar</p><p class="ctx">Walk or run to the beach for bolo-rei and port; swimming is discouraged.</p></div></li>
-      <li class="it" data-area="porto" data-rk="d05867c5ce6a"><span class="at">16:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904170/bach-oratoria-de-natal-cantata-iv" target="_blank" rel="noopener">Bach: Oratória de Natal - Cantata IV</a></span></h3><p class=where>Igreja dos Clérigos, Porto</p></div></li>
-      <li class="it" data-area="aveiro" data-rk="938248abe3b2"><span class="at">16:00</span><div class="txt"><h3><span class="nm"><a href="https://www.diarioaveiro.pt/2026/12/31/espinho-recebe-2027-com-concerto-de-bandas-filarmonicas/" target="_blank" rel="noopener">Concerto de Ano Novo — Sinfónica 4500</a></span></h3><p class=where>Praça Dr. José Oliveira Salvador, Espinho</p><p class="ctx">Musicians from four Espinho bands play a free-standing New Year concert under conductor Nuno Cachetas.</p></div></li>
-      <li class="it" data-area="porto" data-rk="9df0eb9ef034"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1889359/circo-coliseu-porto-ageas-2026" target="_blank" rel="noopener">Circo Coliseu Porto Ageas 2026</a></span></h3><p class=where>Coliseu Porto Ageas</p></div></li>
-      <li class="it" data-area="aveiro" data-rk="d16901909096"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1880081/1-banho-do-ano" target="_blank" rel="noopener">1º Banho do Ano</a></span></h3><p class=where>Praia da Barra</p></div></li>
-      <li class="it" data-area="aveiro" data-rk="701d1da260f7"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1892761/concerto-de-ano-novo" target="_blank" rel="noopener">Concerto de Ano Novo</a></span></h3><p class=where>Teatro Aveirense, Aveiro · until Sat 2 Jan</p><p class="ctx">The Orquestra das Beiras under Henrique Constância, with soprano Silvia Sequeira and tenor Pedro Rodrigues; listed as sold out.</p></div></li>
-      </ul>
-    </section>
-    <section class="day" data-day="2027-01-02">
-      <h2>Saturday 2 January<small>Tomorrow</small></h2>
+    <section data-day="2027-01-02">
+      <h2>Saturday 2 January<small>Today</small></h2>
       <ul>
       <li class="it" data-area="porto" data-rk="81b839de44b1"><span class="at">10:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904899/oficina-esculturas-de-cartao" target="_blank" rel="noopener">Oficina Esculturas de Cartão</a></span></h3><p class=where>Paredes</p></div></li>
       <li class="it" data-area="porto" data-rk="9f84b2d8530b"><span class="at">11:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1905660/a-magia-oficina-criativa" target="_blank" rel="noopener">A Magia | +Oficina Criativa</a></span></h3><p class=where>Biblioteca Municipal Florbela Espanca, Matosinhos</p></div></li>
@@ -124,37 +109,41 @@
       <li class="it" data-area="porto" data-rk="9ff102afcf5f"><span class="at">16:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1905294/jam-session" target="_blank" rel="noopener">Jam Session</a></span></h3><p class=where>Paredes</p></div></li>
       <li class="it" data-area="aveiro" data-rk="d75c10d92d84"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904909/concerto-de-ano-novo" target="_blank" rel="noopener">Concerto de Ano Novo</a></span></h3><p class=where>Junta de Freguesia de Ilhavo (São Salvador), Ílhavo</p></div></li>
       <li class="it" data-area="porto" data-rk="e0d1534b6263"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904171/concerto-de-ano-novo" target="_blank" rel="noopener">Concerto de Ano Novo</a></span></h3><p class=where>Teatro Municipal de Vila do Conde</p></div></li>
-      <li class="it" data-area="aveiro" data-rk="6bfcd2432520"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1902419/gala-de-circo-lugar-das-cores-pela-albergar-te" target="_blank" rel="noopener">GALA DE CIRCO Lugar das Cores, pela AlbergAR-TE</a></span></h3><p class=where>Cineteatro Alba, Albergaria-a-Velha</p></div></li>
+      <li class="it" data-area="aveiro" data-rk="6bfcd2432520"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1902419/gala-de-circo-lugar-das-cores-pela-albergar-te" target="_blank" rel="noopener">GALA DE CIRCO Lugar das Cores, pela AlbergAR-TE</a></span></h3><p class=where>Cineteatro Alba, Albergaria-a-Velha</p><p class="ctx">A family circus gala produced by AlbergAR-TE, about 70 minutes of acrobatics and clowning; tickets €4, concessions €2.</p></div></li>
       <li class="it" data-area="porto" data-rk="40e24ed3b372"><span class="at">18:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1887311/concerto-ano-novo" target="_blank" rel="noopener">Concerto Ano Novo</a></span></h3><p class=where>Casa da Música, Porto</p><p class="ctx">The Porto Symphony plays Johann Strauss II, Offenbach and Delibes under Slovenian conductor Mojca Lavrenčič, winner of La Maestra 2026.</p></div></li>
       <li class="it" data-area="aveiro" data-rk="534181cf7c8a"><span class="at">21:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898532/vingadores-doomsday-m-14" target="_blank" rel="noopener">&#x27;Vingadores: Doomsday&#x27; M/14</a></span></h3><p class=where>Cineteatro Anadia</p></div></li>
       <li class="it" data-area="porto" data-rk="8151faa667c0"><span class="at">21:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1902378/a-cor-do-natal-irmandade-natalicia" target="_blank" rel="noopener">A cor do Natal - Irmandade Natalicia</a></span></h3><p class=where>Grupo Mérito Dramatico Avintense, Vila Nova de Gaia</p></div></li>
+      <li class="it" data-area="aveiro" data-rk="701d1da260f7"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1892761/concerto-de-ano-novo" target="_blank" rel="noopener">Concerto de Ano Novo</a></span></h3><p class=where>Teatro Aveirense, Aveiro</p><p class="ctx">The Orquestra das Beiras under Henrique Constância, with soprano Silvia Sequeira and tenor Pedro Rodrigues; listed as sold out.</p></div></li>
       <li class="it" data-area="porto" data-rk="843dda04e465"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1902205/concerto-de-ano-novo-27" target="_blank" rel="noopener">Concerto de Ano Novo &#x27;27</a></span></h3><p class=where>Auditório Municipal de Gaia, Vila Nova de Gaia</p></div></li>
+      <li class="it" data-area="aveiro" data-rk="6207a256e00a"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1906213/vozes-do-ano-novo-orfeao-de-espinho" target="_blank" rel="noopener">Vozes do Ano Novo | Orfeão de Espinho</a></span></h3><p class=where>Igreja Matriz de Espinho</p></div></li>
       <li class="it" data-area="porto" data-rk="a138bda1d2c9"><span class="at">22:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904293/toze-freitas-ao-vivo-castlerock" target="_blank" rel="noopener">Tozé Freitas ao vivo @CastleRock</a></span></h3><p class=where>CastleRock Pub &amp; Hotel, Porto</p></div></li>
       <li class="it" data-area="porto" data-rk="6e19443b18f5"><span class="at">23:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1906003/sabado-2-jan-welcome-2027-afro-muxima-vs-latin-planet-2-pistas-3-djs-e-100-energia" target="_blank" rel="noopener">Welcome 2027 — Afro Muxima vs Latin Planet</a></span></h3><p class=where>Madalena</p></div></li>
       <li class="it" data-area="porto" data-rk="1a012787108c"><span class="at">23:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1905006/museness-tributo-aos-muse" target="_blank" rel="noopener">MUSENESS - Tributo aos Muse</a></span></h3><p class=where>Wish You Were Here Porto</p></div></li>
+      <li class="it" data-area="porto" data-rk="4c51caf04967"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1906425/historias-fiadas" target="_blank" rel="noopener">Histórias Fiadas</a></span></h3><p class=where>Biblioteca Municipal da Maia - José Vieira de Carvalho · until Sat 30 Jan</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-03">
-      <h2>Sunday 3 January</h2>
+    <section data-day="2027-01-03">
+      <h2>Sunday 3 January<small>Tomorrow</small></h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="8f11b9b56b3c"><span class="at">09:15</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1854583/12-sao-silvestre-de-espinho" target="_blank" rel="noopener">12ª São Silvestre de Espinho</a></span></h3><p class=where>Espinho</p></div></li>
       <li class="it" data-area="porto" data-rk="ac9d47c1f4aa"><span class="at">09:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898143/4-jornada-do-plano-de-promocao-de-atletismo" target="_blank" rel="noopener">4.ª Jornada do Plano de Promoção de Atletismo</a></span></h3><p class=where>Póvoa de Varzim</p></div></li>
       <li class="it" data-area="porto" data-rk="a60d690028be"><span class="at">10:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1903678/cerimonia-de-temazcal-temazcal-ceremony-espaco-compasso" target="_blank" rel="noopener">Cerimónia de Temazcal / Temazcal Ceremony – Espaço Compasso</a></span></h3><p class=where>Espaço Compasso, Porto</p></div></li>
       <li class="it" data-area="ovar" data-rk="c7ccfdc04a76"><span class="at">10:30</span><div class="txt"><h3><span class="nm"><a href="https://avozdeesmoriz.pt/troupesinfantiscao3janeiro/" target="_blank" rel="noopener">Cantar os Reis: children&#x27;s troupes</a></span></h3><p class=where>Centro de Arte de Ovar</p><p class="ctx">School and youth troupes of the concelho sing Ovar&#x27;s Epiphany songs, in three sessions.</p></div></li>
       <li class="it" data-area="aveiro" data-rk="26e064e0a364"><span class="at">11:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898206/hora-do-conto" target="_blank" rel="noopener">Hora do Conto</a></span></h3><p class=where>Fnac Aveiro</p></div></li>
-      <li class="it" data-area="porto" data-rk="903a26c33e53"><span class="at">11:15</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1888716/the-lady-vanishes" target="_blank" rel="noopener">The Lady Vanishes</a></span></h3><p class=where>Batalha Centro de Cinema, Porto</p></div></li>
+      <li class="it" data-area="porto" data-rk="903a26c33e53"><span class="at">11:15</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1888716/the-lady-vanishes" target="_blank" rel="noopener">The Lady Vanishes</a></span></h3><p class=where>Batalha Centro de Cinema, Porto</p><p class="ctx">Hitchcock&#x27;s train mystery in the cineclub matinée series: a woman vanishes and the other passengers deny she existed. In English, M/12.</p></div></li>
       <li class="it" data-area="porto" data-rk="54e8957b215c"><span class="at">11:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1899673/sonatas-e-partitas-para-violino-solo-bwv-1001-e-1002" target="_blank" rel="noopener">Sonatas e Partitas para Violino Solo BWV 1001 e 1002</a></span></h3><p class=where>Igreja de São Nicolau (Porto)</p></div></li>
       <li class="it" data-area="ovar" data-rk="6528bff96cb9"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://avozdeesmoriz.pt/valegacantarreis/" target="_blank" rel="noopener">Cantar os Reis in Válega</a></span></h3><p class=where>Igreja Matriz de Válega</p><p class="ctx">Six troupes, two of them children&#x27;s, sing the traditional Reis in the parish church.</p></div></li>
+      <li class="it" data-area="aveiro" data-rk="3f5967da0de1"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1906214/celebracao-do-dia-de-reis" target="_blank" rel="noopener">Celebração do Dia de Reis</a></span></h3><p class=where>Largo da Câmara Municipal Espinho</p></div></li>
       <li class="it" data-area="aveiro" data-rk="0afdc5c04570"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1900282/festa-de-natal-grupo-de-jovens-a-tulha" target="_blank" rel="noopener">Festa de Natal - Grupo de jovens &#x27;A TULHA&#x27;</a></span></h3><p class=where>Grupo de Jovens - A TULHA</p></div></li>
       <li class="it" data-area="aveiro" data-rk="1c12a8840f78"><span class="at">16:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1843136/concerto-de-ano-novo-bandas-filarmonicas-do-concelho" target="_blank" rel="noopener">Concerto de Ano Novo - Bandas Filarmónicas do Concelho</a></span></h3><p class=where>Quartel das Artes Dr. Alípio Sol, Oliveira do Bairro</p></div></li>
       <li class="it" data-area="aveiro" data-rk="06ca84b0b7b7"><span class="at">16:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1886088/concerto-de-ano-novo-com-quarteto-de-cordas-musicav" target="_blank" rel="noopener">Concerto de Ano Novo com Quarteto de Cordas MUSICAV</a></span></h3></div></li>
       <li class="it" data-area="aveiro" data-rk="92e56ef78a42"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904173/concerto-de-ano-novo" target="_blank" rel="noopener">Concerto de Ano Novo</a></span></h3><p class=where>Feira</p></div></li>
-      <li class="it" data-area="porto" data-rk="db248a744a20"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1012-conversa-com-kilos-e-filipa-loureiro/" target="_blank" rel="noopener">Conversa com Kilos e Filipa Loureiro</a></span></h3><p class=where>Serralves</p></div></li>
+      <li class="it" data-area="porto" data-rk="db248a744a20"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1012-conversa-com-kilos-e-filipa-loureiro/" target="_blank" rel="noopener">Conversa com Kilos e Filipa Loureiro</a></span></h3><p class=where>Serralves</p><p class="ctx">The Porto graffiti artist who made two works with Jenny Holzer talks with the museum&#x27;s Filipa Loureiro on the show&#x27;s last day; free.</p></div></li>
       <li class="it" data-area="porto" data-rk="bcd0c3d18efa"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1904948/dominguinhos-de-janeiro-do-mar-shopping-matosinhos-convidam-a-construir-torres-de-desejos-descobrir-a-arte-de-agradecer-e-explorar-a-magia-das-cores" target="_blank" rel="noopener">&quot;Dominguinhos&quot; de janeiro do MAR Shopping Matosinhos convidam a construir torres de desejos, descobrir a arte de agradecer e explorar a magia das cores</a></span></h3><p class=where>MAR Shopping (Matosinhos), Leça da Palmeira · until Sun 31 Jan</p></div></li>
       <li class="it" data-area="porto" data-rk="c02240c28d53"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1899874/concerto-de-ano-novo-mimo-s-orchestral-experience" target="_blank" rel="noopener">Concerto de Ano Novo: Mimo’s Orchestral Experience</a></span></h3><p class=where>Multiusos de Gondomar · until Mon 11 Jan</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-04">
+    <section data-day="2027-01-04">
       <h2>Monday 4 January</h2>
       <ul>
       <li class="it" data-area="ovar" data-rk="7d7c19d64d9d"><span class="at">21:00</span><div class="txt"><h3><span class="nm"><a href="https://avozdeesmoriz.pt/sjoaoovarreis4janeiro/" target="_blank" rel="noopener">Cantar dos Reis de São João</a></span></h3><p class=where>Junta de São João de Ovar</p><p class="ctx">Several troupes sing the traditional Reis in the junta&#x27;s auditorium.</p></div></li>
@@ -162,7 +151,7 @@
       <li class="it" data-area="aveiro" data-rk="a85ef1f17ce7"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901396/sao-sebastiao-o-voto-a-identidade-a-arte-visita-orientada-ao-nucleo-tematico" target="_blank" rel="noopener">São Sebastião: O Voto – A Identidade – A Arte: Visita orientada ao núcleo temático.</a></span></h3><p class=where>Museu de Lamas, Santa Maria de Lamas · until Sun 31 Jan</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-05">
+    <section data-day="2027-01-05">
       <h2>Tuesday 5 January</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="01803ec597f3"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898939/um-corpo-que-danca" target="_blank" rel="noopener">Um Corpo que Dança</a></span></h3><p class=where>Teatro Aveirense, Aveiro</p></div></li>
@@ -170,7 +159,7 @@
       <li class="it" data-area="aveiro" data-rk="25297b4cc7b7"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1900734/exposicao-helder-bandarra-na-ua" target="_blank" rel="noopener">Exposição Hélder Bandarra na UA</a></span></h3><p class=where>Aveiro · until Thu 25 Feb</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-06">
+    <section data-day="2027-01-06">
       <h2>Wednesday 6 January</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="ae0a1f00ba6d"><span class="at">14:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1874374/visita-a-casa-gafanhoa" target="_blank" rel="noopener">Visita à Casa Gafanhoa</a></span></h3><p class=where>Casa Gafanhoa, Gafanha da Nazaré</p></div></li>
@@ -179,19 +168,20 @@
       <li class="it" data-area="aveiro" data-rk="10f9ca79c822"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1874373/visita-ao-farol-da-barra" target="_blank" rel="noopener">Visita ao Farol da Barra</a></span></h3><p class=where>Praia da Barra</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-07">
+    <section data-day="2027-01-07">
       <h2>Thursday 7 January</h2>
       <ul>
+      <li class="it" data-area="ovar" data-rk="d6506bad9d54"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.noticiasdeaveiro.pt/ovar-acolhe-o-xiv-festival-de-artes-inclusivo-diferenciarte/" target="_blank" rel="noopener">DiferenciArte: Cicatriz</a></span></h3><p class=where>Centro de Arte de Ovar</p><p class="ctx">A multidisciplinary performance in the 14th edition of Ovar&#x27;s inclusive arts festival.</p></div></li>
       <li class="it" data-area="aveiro" data-rk="279ef7cb639e"><span class="at day-long">–</span><div class="txt"><h3><a class="tag" href="festas.html#aveiro-sao-goncalinho" title="On the festas page">Festa</a> <span class="nm"><a href="https://www.diarioaveiro.pt/2026/12/09/sao-goncalinho-anuncia-cartaz-de-cinco-dias-para-as-festas-de-2027/" target="_blank" rel="noopener">Festa de São Gonçalinho</a></span></h3><p class=where>Aveiro · until Mon 11 Jan</p><p class="ctx">Beira-Mar&#x27;s festa marks a hundred unbroken years, with Marisa Liz, Os Quatro e Meia and Manel Cruz among the acts.</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-08">
+    <section data-day="2027-01-08">
       <h2>Friday 8 January</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="c179b4f63a28"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898533/duna-parte-3-m-12" target="_blank" rel="noopener">&#x27;Duna: Parte 3&#x27; M/12</a></span></h3><p class=where>Cineteatro Anadia · until Sat 9 Jan</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-09">
+    <section data-day="2027-01-09">
       <h2>Saturday 9 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="404373aadbd5"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/0901-visita-guiada-ao-treetop-walk/" target="_blank" rel="noopener">Visita Guiada ao Treetop Walk</a></span></h3><p class=where>Serralves</p></div></li>
@@ -200,7 +190,7 @@
       <li class="it" data-area="aveiro" data-rk="abd5594adb5b"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1897572/delfins" target="_blank" rel="noopener">Delfins</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-10">
+    <section data-day="2027-01-10">
       <h2>Sunday 10 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="85698ace3877"><span class="at">11:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1001-oficina-de-familias-uma-casa-a-muitas-maos/" target="_blank" rel="noopener">Oficina de Famílias: Uma casa a muitas mãos</a></span></h3><p class=where>Serralves</p></div></li>
@@ -209,20 +199,22 @@
       <li class="it" data-area="porto" data-rk="a72ab9862077"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1001-tabu/" target="_blank" rel="noopener">TABU</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-13">
+    <section data-day="2027-01-13">
       <h2>Wednesday 13 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="4e5d7b9006d4"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1301-chocolat/" target="_blank" rel="noopener">Chocolat</a></span></h3><p class=where>Serralves</p></div></li>
+      <li class="it" data-area="porto" data-rk="6364addf98d7"><span class="at">21:15</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901724/filme-concerto-esmae-imagens-e-ritmos" target="_blank" rel="noopener">Filme-concerto ESMAE: Imagens e Ritmos</a></span></h3><p class=where>Batalha Centro de Cinema, Porto</p></div></li>
       <li class="it" data-area="aveiro" data-rk="18d15566a9f7"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901683/ganso" target="_blank" rel="noopener">Ganso</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
+      <li class="it" data-area="aveiro" data-rk="a25dbf377bb8"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.noticiasdeaveiro.pt/" target="_blank" rel="noopener">Launch of the Guardiãs da Natureza network in the Montanhas Mágicas</a></span></h3><p class=where>Biblioteca Municipal de Arouca</p><p class="ctx">ADRIMAG opens a network of women working for nature and rural development in the inland municipalities.</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-15">
+    <section data-day="2027-01-15">
       <h2>Friday 15 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="543a09cca67b"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1501-sitters/" target="_blank" rel="noopener">Sitters</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-16">
+    <section data-day="2027-01-16">
       <h2>Saturday 16 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="d5c8756aacc5"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1601-ciencia-em-familia-or-aromaticas-a-flor-da-pele/" target="_blank" rel="noopener">Ciência em Família | Aromáticas à Flor da Pele</a></span></h3><p class=where>Serralves</p></div></li>
@@ -232,14 +224,14 @@
       <li class="it" data-area="aveiro" data-rk="550c73905373"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.noticiasdeaveiro.pt/albergaria-a-velha-musica-jobra-comeca-o-ano-em-grande/" target="_blank" rel="noopener">Rui Veloso with the Jobra jazz students</a></span></h3><p class=where>Albergaria-a-Velha</p><p class="ctx">A concert for 40 years of the Jobra music school.</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-17">
+    <section data-day="2027-01-17">
       <h2>Sunday 17 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="f9252ecf0cf9"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1701-historias-extraordinarias/" target="_blank" rel="noopener">Historias Extraordinárias</a></span></h3><p class=where>Serralves</p></div></li>
       <li class="it" data-area="porto" data-rk="2b7429e77fd9"><span class="at">18:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/1701-ars-ad-hoc/" target="_blank" rel="noopener">Ars Ad Hoc</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-20">
+    <section data-day="2027-01-20">
       <h2>Wednesday 20 January</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="f6d703f485f9"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901684/o-que-tivemos" target="_blank" rel="noopener">O que tivemos</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
@@ -247,14 +239,14 @@
       <li class="it" data-area="aveiro" data-rk="9ebabf6beea7"><span class="at day-long">–</span><div class="txt"><h3><a class="tag" href="festas.html#aveiro-martir-sao-sebastiao" title="On the festas page">Festa</a> <span class="nm"><a href="https://www.diarioaveiro.pt/2026/12/30/festas-em-honra-do-martir-s-sebastiao-ja-tem-cartaz/" target="_blank" rel="noopener">Festas em honra do Mártir São Sebastião</a></span></h3><p class=where>Barrocas (Aveiro) · until Sun 24 Jan</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-21">
+    <section data-day="2027-01-21">
       <h2>Thursday 21 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="e29bd8c3b73c"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2111-james-mcvinnie-glass-diptych/" target="_blank" rel="noopener">James Mcvinnie – Glass Diptych</a></span></h3><p class=where>Serralves</p></div></li>
       <li class="it" data-area="porto" data-rk="1f716677df5a"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/ciclo-serralves/alternativa-zero-50-anos-ernesto-de-sousa/" target="_blank" rel="noopener">Alternativa Zero: 50 Anos Depois: Muros para uma Sociedade em Construção</a></span></h3><p class=where>Serralves · until Sun 30 May</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-22">
+    <section data-day="2027-01-22">
       <h2>Friday 22 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="201cd62653e0"><span class="at">18:30</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2201-aleixo-pedra-angular-da-arquitetura-portuguesa/" target="_blank" rel="noopener">Aleixo: Pedra Angular da Arquitetura Portuguesa</a></span></h3><p class=where>Serralves</p></div></li>
@@ -262,7 +254,7 @@
       <li class="it" data-area="aveiro" data-rk="eae8261bf6d3"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1881235/pedro-abrunhosa-santa-maria-da-feira" target="_blank" rel="noopener">Pedro Abrunhosa - Santa Maria da Feira</a></span></h3><p class=where>Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-23">
+    <section data-day="2027-01-23">
       <h2>Saturday 23 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="7901ebd35c2b"><span class="at">15:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2301-music-in-twelve-parts-philip-glass-james-mcvinnie-ensemble/" target="_blank" rel="noopener">Music in Twelve Parts (Philip Glass) – James Mcvinnie Ensemble</a></span></h3><p class=where>Serralves</p></div></li>
@@ -271,7 +263,7 @@
       <li class="it" data-area="aveiro" data-rk="db9c0721a577"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1881238/pedro-abrunhosa-santa-maria-da-feira" target="_blank" rel="noopener">Pedro Abrunhosa - Santa Maria da Feira</a></span></h3><p class=where>Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-24">
+    <section data-day="2027-01-24">
       <h2>Sunday 24 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="ffbc6c7d0023"><span class="at">11:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2401-conversas-com-ciencia/" target="_blank" rel="noopener">Embaixadores do oceano: conhecer, monitorizar e proteger os Cetáceos</a></span></h3><p class=where>Serralves</p></div></li>
@@ -279,131 +271,131 @@
       <li class="it" data-area="porto" data-rk="95c45010e2ed"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2401-as-mil-e-uma-noites-volume-1-o-inquieto/" target="_blank" rel="noopener">As Mil e uma Noites - Volume 1: o Inquieto</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-27">
+    <section data-day="2027-01-27">
       <h2>Wednesday 27 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="8c5565ee2af8"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2701-nomadland-sobreviver-na-america/" target="_blank" rel="noopener">Nomadland - Sobreviver na América</a></span></h3><p class=where>Serralves</p></div></li>
       <li class="it" data-area="porto" data-rk="c4b9f45e3b16"><span class="at">22:30</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/2701-vasco-araujo-under-the-influence-of-psiche-2027/" target="_blank" rel="noopener">Under the Influence of Psiché, 2027</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-30">
+    <section data-day="2027-01-30">
       <h2>Saturday 30 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="a88bf6b2500c"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/koyaanisqatsi-philip-glass-cinema-porto/" target="_blank" rel="noopener">Philip Glass</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-01-31">
+    <section data-day="2027-01-31">
       <h2>Sunday 31 January</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="05f9b315838e"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/3101-as-mil-e-uma-noites-volume-2-o-desolado/" target="_blank" rel="noopener">As Mil e uma Noites - Volume 2: o Desolado</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-04">
+    <section data-day="2027-02-04">
       <h2>Thursday 4 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="dbcaffe51306"><span class="at">21:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901686/orquestra-filarmonica-portuguesa" target="_blank" rel="noopener">Orquestra Filarmónica Portuguesa</a></span></h3><p class=where>Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-06">
+    <section data-day="2027-02-06">
       <h2>Saturday 6 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="d2e97566e428"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1900648/noiserv" target="_blank" rel="noopener">Noiserv</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       <li class="it" data-area="aveiro" data-rk="1328ce68dffe"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1888552/paula-morelenbaum-orquestra-de-jazz-de-espinho-tom-jobim-100" target="_blank" rel="noopener">Paula Morelenbaum &amp; Orquestra de Jazz de Espinho - &quot;Tom Jobim | 100&quot;</a></span></h3><p class=where>Auditório de Espinho - Academia</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-07">
+    <section data-day="2027-02-07">
       <h2>Sunday 7 February</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="c57e0e277515"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/atividades-serralves/0702-as-mil-e-uma-noites-volume-3-o-encantado/" target="_blank" rel="noopener">As Mil e uma Noites - Volume 3: o Encantado</a></span></h3><p class=where>Serralves</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-12">
+    <section data-day="2027-02-12">
       <h2>Friday 12 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="f4c3e465e546"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1897573/miguel-angelo-trio" target="_blank" rel="noopener">Miguel Ângelo Trio</a></span></h3><p class=where>Biblioteca Municipal de Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-14">
+    <section data-day="2027-02-14">
       <h2>Sunday 14 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="9f69cca6cb6c"><span class="at">11:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901688/sinfonionicos" target="_blank" rel="noopener">Sinfoniónicos</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-17">
+    <section data-day="2027-02-17">
       <h2>Wednesday 17 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="24805e049323"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1902427/elsa-caillat" target="_blank" rel="noopener">Elsa Caillat</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-20">
+    <section data-day="2027-02-20">
       <h2>Saturday 20 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="77c62e5ef273"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901689/moonspell" target="_blank" rel="noopener">Moonspell</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-21">
+    <section data-day="2027-02-21">
       <h2>Sunday 21 February</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="cecf2550caed"><span class="at">17:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1882626/mari-kruger-alem-do-ecra" target="_blank" rel="noopener">Mari Krüger | Além do Ecrã</a></span></h3><p class=where>Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-02-27">
+    <section data-day="2027-02-27">
       <h2>Saturday 27 February</h2>
       <ul>
       <li class="it" data-area="ovar" data-rk="ab564ac93ae2"><span class="at">16:00</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1882633/o-segredo-do-rio" target="_blank" rel="noopener">O segredo do rio</a></span></h3><p class=where>Junta de Freguesia de Esmoriz</p></div></li>
       <li class="it" data-area="aveiro" data-rk="df25a36ec5b9"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901690/nome-proprio" target="_blank" rel="noopener">Nome Próprio</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-03-06">
+    <section data-day="2027-03-06">
       <h2>Saturday 6 March</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="84a893d44d2a"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901691/resistencia" target="_blank" rel="noopener">Resistência</a></span></h3><p class=where>Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-03-13">
+    <section data-day="2027-03-13">
       <h2>Saturday 13 March</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="0d3c0b20bd8e"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1897574/glult" target="_blank" rel="noopener">GLÜLT</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       <li class="it" data-area="aveiro" data-rk="447a77c582bd"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1887803/harold-lopez-nussa-trio" target="_blank" rel="noopener">Harold López-Nussa Trio</a></span></h3><p class=where>Auditório de Espinho - Academia</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-03-17">
+    <section data-day="2027-03-17">
       <h2>Wednesday 17 March</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="07a40183b659"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1901692/blister-tramhaus" target="_blank" rel="noopener">Blister - Tramhaus</a></span></h3><p class=where>Cineteatro António Lamoso, Santa Maria da Feira</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-04-17">
+    <section data-day="2027-04-17">
       <h2>Saturday 17 April</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="8ea41c9291a6"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.diarioaveiro.pt/2026/12/29/teatro-aveirense-estreia-ciclo-tematico-dedicado-a-danca-em-janeiro/" target="_blank" rel="noopener">O Mundo Inteiro à Espera, by Olga Roriz</a></span></h3><p class=where>Teatro Aveirense, Aveiro</p><p class="ctx">The choreographer&#x27;s newest piece, on haste, solitude and lost empathy, in the theatre&#x27;s dance cycle.</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-04-24">
+    <section data-day="2027-04-24">
       <h2>Saturday 24 April</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="af0388b886d2"><span class="at">21:30</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1888553/tiwayo" target="_blank" rel="noopener">Tiwayo</a></span></h3><p class=where>Auditório de Espinho - Academia</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-06-04">
+    <section data-day="2027-06-04">
       <h2>Friday 4 June</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="231120474f71"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/ciclo-serralves/serralves-em-festa-2027/" target="_blank" rel="noopener">Serralves em Festa 2027</a></span></h3><p class=where>Serralves · until Mon 7 Jun</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-07-02">
+    <section data-day="2027-07-02">
       <h2>Friday 2 July</h2>
       <ul>
       <li class="it" data-area="aveiro" data-rk="f44f394d63be"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.viralagenda.com/pt/events/1898046/amb-volleyball-cup-2027" target="_blank" rel="noopener">AMB Volleyball Cup 2027</a></span></h3><p class=where>Nave Polivalente de Espinho · until Wed 7 Jul</p></div></li>
       </ul>
     </section>
-    <section class="day" data-day="2027-07-22">
+    <section data-day="2027-07-22">
       <h2>Thursday 22 July</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="db903daff2fd"><span class="at day-long">–</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/ciclo-serralves/jazz-no-parque-2027/" target="_blank" rel="noopener">Serralves Jazz no Parque 2027: BREVEMENTE</a></span></h3><p class=where>Serralves · until Sun 25 Jul</p></div></li>
       </ul>
     </section>
-    <section class="long">
+    <section>
       <h2>Exhibitions and long runs</h2>
       <ul>
       <li class="it" data-area="porto" data-rk="1fc5a327d188"><span class="at day-long">to 3 Jan</span><div class="txt"><h3><span class="nm"><a href="https://www.serralves.pt/ciclo-serralves/2606-jenny-holzer/" target="_blank" rel="noopener">Jenny Holzer: Wrong Answers</a></span></h3><p class=where>Serralves</p></div></li>
